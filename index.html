@@ -48,7 +48,7 @@
   --ink-primary: #F8FAFC;
   --ink-secondary: #CBD5E1;
   --ink-muted: #94A3B8;
-  --ink-subtle: #64748B;
+  --ink-subtle: #8494AB;
   --ink-inverse: #07090F;
 
   /* Luminous Sky-Cyan — Original Circle O₁ & Primary Actions */
@@ -159,31 +159,31 @@
   --surface-chip: rgba(15, 23, 42, 0.045);
   --surface-chip-hover: rgba(15, 23, 42, 0.085);
   --surface-math: rgba(245, 243, 237, 0.92);
-  --surface-track: rgba(15, 23, 42, 0.12);
+  --surface-track: rgba(15, 23, 42, 0.20);
 
   --ink-primary: #0F172A;
   --ink-secondary: #334155;
   --ink-muted: #475569;
-  --ink-subtle: #64748B;
+  --ink-subtle: #475569;
   --ink-inverse: #FFFFFF;
 
-  /* Sapphire — Original Circle O₁ & Primary Actions */
-  --tone-a: #2563EB;
-  --tone-a-bright: #1D4ED8;
-  --tone-a-deep: #1E40AF;
-  --tone-a-soft: rgba(37, 99, 235, 0.10);
-  --tone-a-soft-hover: rgba(37, 99, 235, 0.17);
-  --tone-a-border: rgba(37, 99, 235, 0.34);
-  --tone-a-glow: 0 6px 20px rgba(37, 99, 235, 0.18);
+  /* Sapphire — Original Circle O₁ & Primary Actions (>= 5.7:1 WCAG AA) */
+  --tone-a: #1D4ED8;
+  --tone-a-bright: #1E40AF;
+  --tone-a-deep: #1E3A8A;
+  --tone-a-soft: rgba(29, 78, 216, 0.10);
+  --tone-a-soft-hover: rgba(29, 78, 216, 0.17);
+  --tone-a-border: rgba(29, 78, 216, 0.34);
+  --tone-a-glow: 0 6px 20px rgba(29, 78, 216, 0.18);
 
-  /* Deep Burnt Orange — Mirror Line, Fold Axis & Starter Hints (>5.1:1 WCAG AA) */
-  --tone-b: #C2410C;
-  --tone-b-bright: #9A3412;
-  --tone-b-deep: #7C2D12;
-  --tone-b-soft: rgba(194, 65, 12, 0.10);
-  --tone-b-soft-hover: rgba(194, 65, 12, 0.18);
-  --tone-b-border: rgba(194, 65, 12, 0.36);
-  --tone-b-glow: 0 6px 20px rgba(194, 65, 12, 0.16);
+  /* Deep Burnt Orange — Mirror Line, Fold Axis & Starter Hints (>= 6.4:1 WCAG AA) */
+  --tone-b: #9A3412;
+  --tone-b-bright: #7C2D12;
+  --tone-b-deep: #6C250F;
+  --tone-b-soft: rgba(154, 52, 18, 0.10);
+  --tone-b-soft-hover: rgba(154, 52, 18, 0.18);
+  --tone-b-border: rgba(154, 52, 18, 0.36);
+  --tone-b-glow: 0 6px 20px rgba(154, 52, 18, 0.16);
 
   /* Deep Emerald — Reflected Image Circle O₂, Correct & Unlocks (>5.4:1 WCAG AA) */
   --tone-ok: #047857;
@@ -194,14 +194,14 @@
   --tone-ok-border: rgba(4, 120, 87, 0.36);
   --tone-ok-glow: 0 8px 22px rgba(4, 120, 87, 0.18);
 
-  /* Coral — Common Traps & Wrong Selections */
-  --tone-trap: #E11D48;
-  --tone-trap-bright: #BE123C;
-  --tone-trap-deep: #9F1239;
-  --tone-trap-soft: rgba(225, 29, 72, 0.10);
-  --tone-trap-soft-hover: rgba(225, 29, 72, 0.17);
-  --tone-trap-border: rgba(225, 29, 72, 0.34);
-  --tone-trap-glow: 0 6px 20px rgba(225, 29, 72, 0.16);
+  /* Crimson — Common Traps & Wrong Selections (>= 5.1:1 WCAG AA) */
+  --tone-trap: #BE123C;
+  --tone-trap-bright: #9F1239;
+  --tone-trap-deep: #881337;
+  --tone-trap-soft: rgba(190, 18, 60, 0.10);
+  --tone-trap-soft-hover: rgba(190, 18, 60, 0.17);
+  --tone-trap-border: rgba(190, 18, 60, 0.34);
+  --tone-trap-glow: 0 6px 20px rgba(190, 18, 60, 0.16);
 
   /* Deep Teal — Perpendicular Fold Arcs & What-If Curiosity */
   --tone-mystery: #0E7490;
@@ -280,7 +280,7 @@ button:disabled {
 
 button:focus-visible,
 [tabindex]:focus-visible,
-input:focus-visible {
+input:not([type="range"]):focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
@@ -291,6 +291,9 @@ svg *:focus {
 }
 
 .cinema-app {
+  --bar-h: 54px;
+  --bar-h-mobile: 48px;
+  --caption-h-mobile: 118px;
   position: relative;
   width: 100vw;
   height: 100vh;
@@ -432,6 +435,12 @@ svg *:focus {
 
 .stage-status-chip.is-visible {
   opacity: 1;
+}
+
+.cinema-app[data-stage="6"] .stage-status-chip {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .stage-status-dot {
@@ -1487,6 +1496,7 @@ svg *:focus {
 }
 
 .blank-slot {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1500,12 +1510,22 @@ svg *:focus {
   font-family: var(--font-math);
   font-size: 16px;
   font-weight: 700;
-  animation: slotPulse 1.9s ease-in-out infinite;
   transition:
     background-color 220ms var(--ease-smooth),
     border-color 220ms var(--ease-smooth),
     color 220ms var(--ease-smooth),
     transform 220ms var(--ease-bounce);
+}
+
+.blank-slot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 13px;
+  border: 1.5px solid var(--tone-b);
+  opacity: 0;
+  pointer-events: none;
+  animation: slotPulse 1.9s var(--ease-spring) infinite;
 }
 
 .blank-slot.is-hovered {
@@ -1516,13 +1536,18 @@ svg *:focus {
 }
 
 .blank-slot.is-filled {
-  animation: none;
   border-style: solid;
   background: var(--tone-ok-soft);
   border-color: var(--tone-ok);
   color: var(--tone-ok);
   box-shadow: var(--tone-ok-glow);
   transform: scale(1.03);
+}
+
+.blank-slot.is-filled::after,
+.blank-slot.is-wrong::after {
+  animation: none;
+  opacity: 0;
 }
 
 .blank-slot.is-wrong {
@@ -1785,7 +1810,7 @@ svg *:focus {
   position: absolute;
   inset: 0;
   width: 48%;
-  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.22), transparent);
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0), rgba(52, 211, 153, 0.22), rgba(52, 211, 153, 0));
   pointer-events: none;
   animation: unlockSweep 1100ms var(--ease-spring) 1 forwards;
 }
@@ -1824,7 +1849,7 @@ svg *:focus {
 /* --- 6F. Scene 6 Playable Twists Bar & Mastery Card --- */
 .scene-twist-bar {
   position: fixed;
-  top: calc(64px + env(safe-area-inset-top, 0px));
+  top: calc(var(--bar-h, 54px) + 6px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: calc(var(--z-scene-overlay) + 2);
@@ -1849,11 +1874,20 @@ svg *:focus {
   min-height: 36px;
   padding: 0 13px;
   border-radius: var(--radius-pill);
+  border: 1px solid transparent;
   color: var(--ink-muted);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color 170ms var(--ease-smooth), color 170ms var(--ease-smooth);
+  transition: background-color 170ms var(--ease-smooth), color 170ms var(--ease-smooth), border-color 170ms var(--ease-smooth);
+}
+
+.twist-tab-long {
+  display: inline;
+}
+
+.twist-tab-short {
+  display: none;
 }
 
 .twist-tab:hover {
@@ -1864,7 +1898,7 @@ svg *:focus {
 .twist-tab.is-active {
   background: var(--tone-a-soft);
   color: var(--tone-a-bright);
-  border: 1px solid var(--tone-a-border);
+  border-color: var(--tone-a-border);
 }
 
 .twist-tab.is-done {
@@ -2205,7 +2239,11 @@ svg *:focus {
   height: 5px;
   margin: 0;
   border-radius: var(--radius-pill);
-  background: var(--surface-track);
+  background: linear-gradient(
+    to right,
+    var(--tone-a) var(--scrubber-pct, 0%),
+    var(--surface-track) 0
+  );
   outline: none;
   cursor: pointer;
 }
@@ -2219,12 +2257,24 @@ svg *:focus {
   background: var(--tone-a);
   border: 2px solid var(--void-bg);
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.36);
-  transition: transform 150ms var(--ease-spring), background-color 150ms var(--ease-smooth);
+  transition: transform 150ms var(--ease-spring), background-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-smooth);
 }
 
 .orb-range::-webkit-slider-thumb:hover {
   transform: scale(1.18);
   background: var(--tone-a-bright);
+}
+
+.orb-range::-moz-range-track {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-track);
+}
+
+.orb-range::-moz-range-progress {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--tone-a);
 }
 
 .orb-range::-moz-range-thumb {
@@ -2234,6 +2284,40 @@ svg *:focus {
   background: var(--tone-a);
   border: 2px solid var(--void-bg);
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.36);
+  transition: transform 150ms var(--ease-spring), background-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-smooth);
+}
+
+.orb-range:focus-visible,
+.cinema-range:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.orb-range:focus-visible::-webkit-slider-thumb,
+.cinema-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--focus-ring), 0 1px 6px rgba(0, 0, 0, 0.32);
+}
+
+.orb-range:focus-visible::-moz-range-thumb,
+.cinema-range:focus-visible::-moz-range-thumb {
+  box-shadow: var(--focus-ring), 0 1px 6px rgba(0, 0, 0, 0.32);
+}
+
+.cinema-app[data-theme="light"] .orb-range::-webkit-slider-thumb,
+.cinema-app[data-theme="light"] .cinema-range::-webkit-slider-thumb {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.cinema-app[data-theme="light"] .orb-range::-moz-range-thumb,
+.cinema-app[data-theme="light"] .cinema-range::-moz-range-thumb {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.cinema-app[data-theme="light"] .orb-range:focus-visible::-webkit-slider-thumb,
+.cinema-app[data-theme="light"] .cinema-range:focus-visible::-webkit-slider-thumb,
+.cinema-app[data-theme="light"] .orb-range:focus-visible::-moz-range-thumb,
+.cinema-app[data-theme="light"] .cinema-range:focus-visible::-moz-range-thumb {
+  box-shadow: var(--focus-ring), 0 1px 4px rgba(15, 23, 42, 0.22);
 }
 
 .orb-time {
@@ -2325,7 +2409,17 @@ svg *:focus {
 .ask-trigger.is-invited {
   border-color: var(--tone-b);
   box-shadow: var(--shadow-pill), var(--tone-b-glow);
-  animation: invitePulse 2s ease-in-out infinite;
+}
+
+.ask-trigger.is-invited::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1.5px solid var(--tone-b);
+  opacity: 0;
+  pointer-events: none;
+  animation: invitePulse 2s var(--ease-spring) infinite;
 }
 
 .ask-badge {
@@ -2473,7 +2567,7 @@ svg *:focus {
 .ask-drawer-body {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 14px 16px 16px;
+  padding: 14px 16px 28px;
   display: flex;
   flex-direction: column;
   gap: 13px;
@@ -2648,7 +2742,8 @@ svg *:focus {
   color: var(--tone-ok);
 }
 
-.ask-drawer-foot {
+.ask-drawer-foot,
+.ask-drawer-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2671,6 +2766,7 @@ svg *:focus {
   color: var(--ink-inverse);
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
   transition: transform 160ms var(--ease-spring), filter 160ms var(--ease-smooth);
 }
 
@@ -2680,11 +2776,16 @@ svg *:focus {
 }
 
 .ask-map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-muted);
   padding: 6px 10px;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
   transition: color 160ms var(--ease-smooth), background-color 160ms var(--ease-smooth);
 }
 
@@ -3300,7 +3401,7 @@ svg *:focus {
   stroke-width: 1.25;
   fill: none;
   opacity: 0.42;
-  transition: stroke 200ms var(--ease-smooth), opacity 200ms var(--ease-smooth), stroke-width 200ms var(--ease-smooth);
+  transition: stroke 200ms var(--ease-smooth), opacity 200ms var(--ease-smooth);
 }
 
 .star-edge.is-traversed {
@@ -3330,7 +3431,7 @@ svg *:focus {
   fill: var(--ink-subtle);
   stroke: var(--glass-border-strong);
   stroke-width: 1.5;
-  transition: fill 180ms var(--ease-smooth), r 180ms var(--ease-spring), stroke 180ms var(--ease-smooth);
+  transition: fill 180ms var(--ease-smooth), transform 180ms var(--ease-spring), stroke 180ms var(--ease-smooth);
 }
 
 .star-node.is-core .star-core {
@@ -3487,10 +3588,24 @@ svg *:focus {
   font-variant-numeric: tabular-nums;
 }
 
+.math > .math-upright {
+  padding-left: 0.06em;
+}
+
+.math i,
+.math var {
+  padding-right: 0.06em;
+}
+
 .math sub,
 .math sup {
   font-size: max(12px, 0.72em);
   line-height: 0;
+}
+
+.eq-chunk {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .eq-block {
@@ -3758,6 +3873,10 @@ svg *:focus {
 
 .cinema-app[data-view="classic"] .cinema-toast.is-visible {
   transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.cinema-app[data-view="interactive"][data-stage="6"] .cinema-toast {
+  top: calc(var(--bar-h, 54px) + 56px + env(safe-area-inset-top, 0px));
 }
 
 .cinema-toast--trap {
@@ -4188,49 +4307,59 @@ svg *:focus {
 }
 
 @keyframes slotPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.24);
+  0% {
+    transform: scale(0.98);
+    opacity: 0.68;
   }
-  50% {
-    box-shadow: 0 0 0 6px rgba(251, 191, 36, 0);
+  70% {
+    transform: scale(1.14, 1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.14, 1.24);
+    opacity: 0;
   }
 }
 
 @keyframes integralGlow {
   0%, 100% {
-    box-shadow: 0 0 18px rgba(34, 211, 238, 0.26);
+    transform: scale(1);
+    opacity: 0.92;
   }
   50% {
-    box-shadow: 0 0 30px rgba(34, 211, 238, 0.50);
+    transform: scale(1.03);
+    opacity: 1;
   }
 }
 
 @keyframes areaGlow {
   0%, 100% {
-    box-shadow: 0 0 16px rgba(251, 191, 36, 0.24);
+    transform: scale(1);
+    opacity: 0.92;
   }
   50% {
-    box-shadow: 0 0 28px rgba(251, 191, 36, 0.48);
+    transform: scale(1.03);
+    opacity: 1;
   }
 }
 
 @keyframes okGlow {
   0%, 100% {
-    box-shadow: 0 0 16px rgba(52, 211, 153, 0.26);
+    transform: scale(1);
+    opacity: 0.92;
   }
   50% {
-    box-shadow: 0 0 30px rgba(52, 211, 153, 0.50);
+    transform: scale(1.03);
+    opacity: 1;
   }
 }
 
 @keyframes stressPulse {
   0%, 100% {
     opacity: 1;
-    filter: brightness(1);
   }
   50% {
-    opacity: 0.84;
-    filter: brightness(1.16);
+    opacity: 0.78;
   }
 }
 
@@ -4247,22 +4376,32 @@ svg *:focus {
 }
 
 @keyframes invitePulse {
-  0%, 100% {
-    box-shadow: var(--shadow-pill), 0 0 0 0 rgba(251, 191, 36, 0.34);
+  0% {
+    transform: scale(0.98);
+    opacity: 0.72;
   }
-  50% {
-    box-shadow: var(--shadow-pill), 0 0 0 7px rgba(251, 191, 36, 0);
+  70% {
+    transform: scale(1.08, 1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.08, 1.24);
+    opacity: 0;
   }
 }
 
 @keyframes askPulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: var(--tone-a-glow), 0 0 0 0 rgba(56, 189, 248, 0.42);
+  0% {
+    transform: scale(0.99);
+    opacity: 0.76;
   }
-  50% {
-    transform: scale(1.028);
-    box-shadow: var(--tone-a-glow), 0 0 0 8px rgba(56, 189, 248, 0);
+  70% {
+    transform: scale(1.06, 1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.06, 1.24);
+    opacity: 0;
   }
 }
 
@@ -4411,6 +4550,19 @@ svg *:focus {
   transition:
     opacity 320ms var(--ease-spring) 80ms,
     visibility 0ms linear;
+}
+
+.scene-overlay.is-obscured,
+.cinema-app[data-view="interactive"] .scene-overlay.is-obscured {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease, visibility 200ms step-end;
+}
+
+.scene-overlay.is-obscured .scene-pin,
+.scene-overlay.is-obscured .scene-twist-bar {
+  pointer-events: none;
 }
 
 .classic-exam-view {
@@ -4617,7 +4769,7 @@ svg *:focus {
       420px circle at var(--mx, 50%) var(--my, 50%),
       rgba(56, 189, 248, 0.09),
       rgba(255, 255, 255, 0.04) 36%,
-      transparent 68%
+      rgba(255, 255, 255, 0) 68%
     );
     transition: opacity 260ms var(--ease-smooth);
     z-index: 0;
@@ -4626,9 +4778,9 @@ svg *:focus {
   .cinema-app[data-theme="light"] .classic-card::before {
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(37, 99, 235, 0.065),
+      rgba(29, 78, 216, 0.065),
       rgba(255, 255, 255, 0.18) 36%,
-      transparent 68%
+      rgba(255, 255, 255, 0) 68%
     );
   }
 
@@ -4865,7 +5017,7 @@ svg *:focus {
   position: absolute;
   inset: 0;
   width: 48%;
-  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.22), transparent);
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0), rgba(52, 211, 153, 0.22), rgba(52, 211, 153, 0));
   pointer-events: none;
   animation: unlockSweep 920ms var(--ease-spring) 1 forwards;
 }
@@ -4932,6 +5084,7 @@ svg *:focus {
 }
 
 .classic-launch-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4956,8 +5109,15 @@ svg *:focus {
   box-shadow: 0 0 30px rgba(56, 189, 248, 0.44);
 }
 
-.classic-launch-btn.is-pulsing {
-  animation: askPulse 1.7s ease-in-out infinite;
+.classic-launch-btn.is-pulsing::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1.5px solid var(--tone-a);
+  opacity: 0;
+  pointer-events: none;
+  animation: askPulse 1.7s var(--ease-spring) infinite;
 }
 
 /* Whisper Bar Return-to-Classic Pill */
@@ -5097,12 +5257,21 @@ svg *:focus {
   animation: streamWordIn 150ms var(--ease-smooth) both;
 }
 
+.stream-word-wrap {
+  display: inline;
+}
+
+.stream-word:has(> .stream-caret),
+.stream-word-wrap:has(> .stream-caret) {
+  white-space: nowrap;
+}
+
 .stream-caret {
   display: inline-block;
   width: 2px;
   height: 0.95em;
-  margin-left: 3px;
-  vertical-align: -0.12em;
+  margin-left: 2px;
+  vertical-align: -1px;
   border-radius: 2px;
   background: var(--tone-a);
   box-shadow: 0 0 8px var(--tone-a);
@@ -5325,13 +5494,42 @@ svg *:focus {
 
   /* Popovers clamp neatly inside mobile viewport */
   .step-menu,
-  .notes-popover,
-  .speeds-popover,
-  .lab-popover {
+  .notes-popover {
     left: 10px;
     right: 10px;
     width: auto;
     top: calc(58px + env(safe-area-inset-top, 0px));
+  }
+
+  /* Dock Mirror Lab at bottom on mobile so upper canvas spotlight stays 100% visible while dragging sliders */
+  #lab-popover,
+  .lab-popover,
+  .speeds-popover {
+    top: auto;
+    bottom: calc(var(--caption-h-mobile, 118px) + 8px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 46dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateY(10px) scale(0.975);
+  }
+
+  #lab-popover.is-open,
+  .lab-popover.is-open,
+  .speeds-popover.is-open {
+    transform: translateY(0) scale(1);
+  }
+
+  .speeds-body,
+  .lab-body {
+    padding: 10px 13px 12px;
+    gap: 9px;
+  }
+
+  .slider-group {
+    gap: 8px;
   }
 
   .question-ribbon {
@@ -5340,12 +5538,38 @@ svg *:focus {
   }
 
   .scene-twist-bar {
-    top: calc(58px + env(safe-area-inset-top, 0px));
+    top: calc(var(--bar-h-mobile, 48px) + 6px + env(safe-area-inset-top, 0px));
     overflow-x: auto;
     scrollbar-width: none;
   }
 
   .scene-twist-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Mobile Split-Stage Lower Dock Cards */
+  .scene-yn,
+  .scene-blank,
+  .scene-blank-card,
+  .scene-duel-card,
+  .twist-control-card,
+  .scene-verdict,
+  .scene-milestone,
+  .scene-fusion,
+  .scene-fusion-stage,
+  .scene-mastery-card {
+    max-width: calc(100vw - 20px);
+    padding: 10px 13px;
+    gap: 7px;
+    overscroll-behavior: contain;
+  }
+
+  .scene-pin[data-align="above"] .scene-yn::after,
+  .scene-pin[data-align="above"] .scene-blank-card::after,
+  .scene-pin[data-align="above"] .scene-duel-card::after,
+  .scene-pin[data-align="below"] .scene-yn::after,
+  .scene-pin[data-align="below"] .scene-blank-card::after,
+  .scene-pin[data-align="below"] .scene-duel-card::after {
     display: none;
   }
 
@@ -5406,7 +5630,8 @@ svg *:focus {
     gap: 6px;
   }
 
-  .classic-tag {
+  .classic-tag,
+  .classic-category-pill {
     padding: 3px 9px;
   }
 
@@ -5478,6 +5703,36 @@ svg *:focus {
 }
 
 @media (max-width: 640px) {
+  /* Classic Exam crisp mobile proportions */
+  .classic-card {
+    padding: 16px 14px;
+    gap: 10px;
+  }
+
+  .classic-question-copy {
+    gap: 8px;
+  }
+
+  .classic-tag,
+  .classic-category-pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .classic-given-row {
+    gap: 6px;
+  }
+
+  .classic-given-pill {
+    padding: 4px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
   /* Keep top bar crisp single-row with 0 clipping and 0 overlap on 390px screens */
   .whisper-bar {
     padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 6px;
@@ -5551,7 +5806,7 @@ svg *:focus {
     height: 30px;
   }
 
-  /* Mobile toast placement: bottom on Classic (clears header badge), below topbar on Interactive (clears Ask Potato bar) */
+  /* Mobile toast placement: bottom on Classic (clears header badge), below topbar on Interactive (and below Twist Bar on Stage 6) */
   .cinema-app[data-view="classic"] .cinema-toast {
     top: auto;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -5568,6 +5823,10 @@ svg *:focus {
     transform: translate3d(-50%, -10px, 0) scale(0.96);
   }
 
+  .cinema-app[data-view="interactive"][data-stage="6"] .cinema-toast {
+    top: calc(var(--bar-h-mobile, 48px) + 54px + env(safe-area-inset-top, 0px));
+  }
+
   .cinema-app[data-view="interactive"] .cinema-toast.is-visible {
     transform: translate3d(-50%, 0, 0) scale(1);
   }
@@ -5576,20 +5835,25 @@ svg *:focus {
     top: calc(var(--bar-h-mobile, 48px) + 4px + env(safe-area-inset-top, 0px));
   }
 
-  /* Ensure in-scene pins stay safely inside 390px screens */
+  /* Ensure in-scene pins stay safely inside 390px & 360px screens */
   .scene-yn,
+  .scene-blank,
   .scene-blank-card,
   .scene-duel-card,
-  .twist-control-card {
+  .twist-control-card,
+  .scene-verdict,
+  .scene-milestone {
     min-width: 224px;
     max-width: calc(100vw - 20px);
-    padding: 12px 13px;
+    padding: 10px 13px;
+    gap: 7px;
   }
 
+  .scene-fusion,
   .scene-fusion-stage {
     width: calc(100vw - 20px);
-    padding: 15px 14px 16px;
-    gap: 11px;
+    padding: 12px 13px;
+    gap: 9px;
   }
 
   .fusion-eq-row {
@@ -5614,9 +5878,30 @@ svg *:focus {
     padding: 8px 10px;
   }
 
+  /* Compact Stage 2 multi-pin path pills & Stage 1B clue beacons */
   .scene-path-pill {
+    min-height: 40px;
     max-width: calc(100vw - 20px);
-    padding: 8px 12px;
+    padding: 8px 10px;
+    gap: 7px;
+    font-size: 12.5px;
+    border-radius: var(--radius-md);
+  }
+
+  .scene-path-pill .path-title {
+    font-size: 12.5px;
+  }
+
+  .scene-path-pill .path-sub {
+    font-size: 12px;
+  }
+
+  .scene-beacon {
+    min-height: 40px;
+    max-width: calc(100vw - 20px);
+    padding: 7px 11px;
+    gap: 6px;
+    font-size: 12.5px;
   }
 
   .orbit-tile {
@@ -5634,6 +5919,33 @@ svg *:focus {
   .twist-choice-btn,
   .detent-btn {
     min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Stage 6 Top Twist Pill Bar: fit all 3 tabs effortlessly inside <= 340px with 0 clipping */
+  .scene-twist-bar {
+    top: calc(var(--bar-h-mobile, 48px) + 6px + env(safe-area-inset-top, 0px));
+    max-width: calc(100vw - 16px);
+    width: fit-content;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .twist-tab {
+    min-height: 34px;
+    padding: 6px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex: 0 1 auto;
+  }
+
+  .twist-tab-long {
+    display: none;
+  }
+
+  .twist-tab-short {
+    display: inline;
   }
 }
 
@@ -5710,6 +6022,86 @@ svg *:focus {
   .rim-speed-pill {
     white-space: normal;
     text-align: center;
+  }
+
+  /* Classic MCQ equation scaling for 320-480px screens (0 right-edge clipping) */
+  .classic-mcq-btn {
+    padding: 9px 12px;
+    gap: 10px;
+  }
+
+  .mcq-val {
+    font-size: clamp(13.5px, 3.6vw, 16px);
+  }
+
+  /* Ask Potato Drawer Footer: crisp single-line buttons (arrow never wraps to line 2) */
+  .ask-drawer-foot,
+  .ask-drawer-footer {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .ask-drawer-foot .ask-back-btn,
+  .ask-drawer-foot .ask-map-link,
+  .ask-drawer-footer .ask-back-btn,
+  .ask-drawer-footer .ask-map-link {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 9px 11px;
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .ask-drawer-foot .pill-text-long,
+  .ask-drawer-footer .pill-text-long {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) and (max-height: 740px), (max-width: 420px) {
+  /* Short-viewport & narrow-phone split-stage dock guard: zero collision with .potato-speech even on 360x740 */
+  .scene-yn,
+  .scene-blank,
+  .scene-blank-card,
+  .scene-duel-card,
+  .twist-control-card,
+  .scene-verdict,
+  .scene-milestone,
+  .scene-fusion,
+  .scene-fusion-stage,
+  .scene-mastery-card {
+    padding: 10px 13px;
+    gap: 7px;
+    max-height: calc(50dvh - 54px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .pin-prompt {
+    font-size: 14px;
+    line-height: 1.32;
+  }
+
+  .pin-feedback {
+    padding: 7px 10px;
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+
+  .yn-btn,
+  .orbit-tile,
+  .twist-choice-btn {
+    min-height: 40px;
+    padding: 6px 10px;
+  }
+
+  .pin-next-btn,
+  .pin-secondary-btn,
+  .pin-why-btn,
+  .pin-morph-btn,
+  .detent-btn {
+    min-height: 38px;
   }
 }
 
@@ -5813,7 +6205,7 @@ svg *:focus {
 
                   <!-- Faint dashed reflected circle centered at O₂(2, 1) -->
                   <circle cx="114" cy="70" r="24" fill="var(--tone-ok)" fill-opacity="0.08" stroke="var(--tone-ok)" stroke-opacity="0.82" stroke-width="2.2" stroke-dasharray="4.5 3.5"/>
-                  <text x="114" y="75" text-anchor="middle" fill="var(--tone-ok)" font-family="Georgia, serif" font-size="16" font-weight="700">?</text>
+                  <text x="119" y="64" text-anchor="middle" fill="var(--tone-ok)" font-family="Georgia, serif" font-size="16" font-weight="700">?</text>
 
                   <!-- Sky-cyan original circle centered at O₁(1, 0), r = 1 -->
                   <circle cx="90" cy="94" r="24" fill="var(--tone-a)" fill-opacity="0.11" stroke="var(--tone-a)" stroke-width="2.4"/>
@@ -5825,12 +6217,12 @@ svg *:focus {
                   <line x1="51.6" y1="31.6" x2="135.6" y2="115.6" stroke="var(--tone-b)" stroke-width="2" stroke-dasharray="5 3.5" stroke-linecap="round"/>
                   <circle cx="66" cy="46" r="2.8" fill="var(--tone-b)"/>
                   <circle cx="114" cy="94" r="2.8" fill="var(--tone-b)"/>
-                  <text x="60" y="49" text-anchor="end" fill="var(--tone-b)" font-family="system-ui, sans-serif" font-size="12" font-weight="600">(0,2)</text>
+                  <text x="54" y="54" text-anchor="end" fill="var(--tone-b)" font-family="system-ui, sans-serif" font-size="12" font-weight="600">(0,2)</text>
                   <text x="140" y="118" text-anchor="start" fill="var(--tone-b)" font-family="Georgia, serif" font-style="italic" font-size="12" font-weight="600">x + y = 2</text>
 
                   <!-- Center dot O₁ -->
                   <circle cx="90" cy="94" r="3" fill="var(--tone-a)"/>
-                  <text x="79" y="111" text-anchor="middle" fill="var(--tone-a)" font-family="Georgia, serif" font-style="italic" font-size="12" font-weight="700">O₁</text>
+                  <text x="86" y="110" text-anchor="middle" fill="var(--tone-a)" font-family="Georgia, serif" font-style="italic" font-size="12" font-weight="700">O₁</text>
 
                   <!-- Clean bottom caption -->
                   <text x="110" y="144" text-anchor="middle" fill="currentColor" fill-opacity="0.68" font-size="12" font-family="system-ui, sans-serif">Reflection across x + y = 2</text>
@@ -6157,8 +6549,8 @@ svg *:focus {
       </div>
       <div class="ask-drawer-body" id="ask-drawer-body"></div>
       <div class="ask-drawer-foot">
-        <button type="button" class="ask-back-btn" id="btn-ask-back">← Back to Animation</button>
-        <button type="button" class="ask-map-link" id="btn-ask-map">50-Star Path Map →</button>
+        <button type="button" class="ask-back-btn" id="btn-ask-back">← Back<span class="pill-text-long"> to Animation</span></button>
+        <button type="button" class="ask-map-link" id="btn-ask-map"><span class="pill-text-long">50-Star&nbsp;</span>Path Map →</button>
       </div>
     </aside>
 
@@ -6343,6 +6735,7 @@ svg *:focus {
   const sqrt = (s) =>
     `<span class="m-sqrt"><span class="m-rad">√</span><span class="m-radicand">${s}</span></span>`;
   const eq = (s) => `<div class="eq-block">${s}</div>`;
+  const eqChunk = (s) => `<span class="eq-chunk">${s}</span>`;
   const hlM = (s) => `<span class="m-hl-mystery">${s}</span>`;
   const hlA = (s) => `<span class="m-hl-a">${s}</span>`;
   const hlB = (s) => `<span class="m-hl-b">${s}</span>`;
@@ -6729,6 +7122,8 @@ svg *:focus {
       id: 'twist_radius2',
       number: 1,
       title: 'Double Radius to r = 2',
+      tabLabel: '1 · Double r = 2',
+      shortTabLabel: '1 · 2r',
       badge: 'Twist 1',
       prompt: `Keep center ${O1}${m('(1, 0)')} and mirror ${MIRROR_EQ}, but <strong>double the radius to ${m('r = 2')}</strong>. Where does the image center ${O2} move?`,
       canvasMode: 'twist_sandbox',
@@ -6736,19 +7131,19 @@ svg *:focus {
       options: [
         {
           id: 'stays_2_1',
-          label: 'Stays right at (2, 1)!',
+          label: 'Stays (2, 1)',
           correct: true,
           feedbackHtml: `<strong>Spot on!</strong> Radius only scales the image ring to ${m('r′ = 2')} — center ${O2} stays locked at ${m('(2, 1)')}!`,
         },
         {
           id: 'doubles_4_2',
-          label: 'Doubles out to (4, 2)',
+          label: 'Doubles (4, 2)',
           correct: false,
           feedbackHtml: `Growing the rim never pushes center ${O1} away from the mirror — ${O2} stays right at ${m('(2, 1)')}!`,
         },
         {
           id: 'shifts_3_2',
-          label: 'Shifts one unit to (3, 2)',
+          label: 'Shifts (3, 2)',
           correct: false,
           feedbackHtml: `Mirror reflection depends only on ${O1} and the mirror line — radius scales size, never position!`,
         },
@@ -6760,6 +7155,8 @@ svg *:focus {
       id: 'twist_slide_mirror',
       number: 2,
       title: 'Slide Mirror to x + y = 4',
+      tabLabel: '2 · Slide x + y = 4',
+      shortTabLabel: '2 · x+y=4',
       badge: 'Twist 2',
       prompt: `Drag the mirror slider from ${m('x + y = 2')} out to <strong>${m('x + y = 4')}</strong> (same ${O1}${m('(1, 0)')}, ${m('r = 1')}). Where does ${O2} land?`,
       canvasMode: 'twist_sandbox',
@@ -6772,19 +7169,19 @@ svg *:focus {
       options: [
         {
           id: 'center_4_3',
-          label: 'Shifts cleanly to (4, 3)!',
+          label: 'O₂ = (4, 3)',
           correct: true,
           feedbackHtml: `<strong>Nailed it!</strong> With ${m('x′ = 4 − y')} and ${m('y′ = 4 − x')}, ${m('(1, 0) ↦ (4, 3)')}!`,
         },
         {
           id: 'center_3_2',
-          label: 'Moves to (3, 2)',
+          label: 'O₂ = (3, 2)',
           correct: false,
           feedbackHtml: `Sliding the mirror by ${m('+2')} pushes its reflection twice as far along the ray — check ${m('4 − 0 = 4')} and ${m('4 − 1 = 3')}!`,
         },
         {
           id: 'center_4_1',
-          label: 'Moves right to (4, 1)',
+          label: 'O₂ = (4, 1)',
           correct: false,
           feedbackHtml: `The 90° ray climbs diagonally at slope ${m('+1')}, so both ${m('x')} and ${m('y')} rise together to ${m('(4, 3)')}!`,
         },
@@ -6802,6 +7199,8 @@ svg *:focus {
       id: 'twist_mirror_yx',
       number: 3,
       title: 'Reflect Across y = x',
+      tabLabel: '3 · Mirror y = x',
+      shortTabLabel: '3 · y=x',
       badge: 'Twist 3',
       prompt: `Swap the mirror to the diagonal line <strong>${m('y = x')}</strong> (same ${O1}${m('(1, 0)')}, ${m('r = 1')}). Where does image center ${O2} land?`,
       canvasMode: 'mirror_yx',
@@ -6809,19 +7208,19 @@ svg *:focus {
       options: [
         {
           id: 'center_0_1',
-          label: 'Swaps to (0, 1) → x² + y² − 2y = 0!',
+          label: 'O₂ = (0, 1)',
           correct: true,
           feedbackHtml: `<strong>Exact!</strong> Reflecting in ${m('y = x')} simply trades ${m('x ↔ y')}, sending ${m('(1, 0) ↦ (0, 1)')} and ${m('−2x → −2y')}!`,
         },
         {
           id: 'center_neg1_0',
-          label: 'Flips to (−1, 0)',
+          label: 'O₂ = (−1, 0)',
           correct: false,
           feedbackHtml: `${m('(−1, 0)')} is a reflection across the vertical ${m('y')}-axis, not the diagonal ${m('y = x')}!`,
         },
         {
           id: 'center_1_1',
-          label: 'Moves to (1, 1)',
+          label: 'O₂ = (1, 1)',
           correct: false,
           feedbackHtml: `${m('(1, 1)')} sits right ON the mirror ${m('y = x')}! Hop all the way across to ${m('(0, 1)')}!`,
         },
@@ -9607,7 +10006,7 @@ svg *:focus {
       options: [
         {
           id: 'yes',
-          label: 'Yes, it stretches',
+          label: 'Yes, stretches',
           isCorrect: false,
           feedback:
             'Look at the 3D fold! A flat mirror is a rigid isometry — every length stays locked, so image radius stays r′ = r = 1!',
@@ -9615,7 +10014,7 @@ svg *:focus {
         },
         {
           id: 'no',
-          label: 'No, stays r = 1!',
+          label: 'No, stays r = 1',
           isCorrect: true,
           feedback:
             'Spot on! Flat mirrors preserve every distance, so r′ = r = 1 — we only need to reflect ONE dot: center O₁!',
@@ -9688,7 +10087,7 @@ svg *:focus {
           id: 'trap_a',
           anchor: 'o1_top',
           align: 'left',
-          label: 'Option A: Center (1, 2)',
+          label: 'Option A: (1, 2)',
           sub: 'Breaks 90° ray',
           hoverTrap: 'A',
           target: 'trap_a',
@@ -9698,8 +10097,8 @@ svg *:focus {
           id: 'trap_b',
           anchor: 'o2_top',
           align: 'right',
-          label: 'Option B: Constant +1',
-          sub: 'Bloats radius to r = 2',
+          label: 'Option B: +1 const',
+          sub: 'Bloats r to 2',
           hoverTrap: 'B',
           target: 'trap_b',
           tone: 'trap',
@@ -9709,7 +10108,7 @@ svg *:focus {
           anchor: 'origin',
           align: 'below',
           label: 'Option D: +4x + 2y',
-          sub: 'Flips signs to (−2, −1)',
+          sub: 'Flips to (−2, −1)',
           hoverTrap: 'D',
           target: 'trap_d',
           tone: 'trap',
@@ -9718,8 +10117,8 @@ svg *:focus {
           id: 'prove',
           anchor: 'mirror_mid',
           align: 'above',
-          label: 'Build exact 3-step proof →',
-          sub: 'Find O₁, hop to O₂, expand!',
+          label: '3-step proof →',
+          sub: 'O₁ → O₂ → Expand',
           hoverTrap: 'C',
           target: 'stage_3',
           tone: 'primary',
@@ -9778,7 +10177,7 @@ svg *:focus {
       align: 'below',
       tone: 'a',
       prompt: 'Complete the square on x² − 2x! Which number closes the square on BOTH sides?',
-      equationPrefixHtml: `${hlA(m('x² − 2x'))} ${m('+')} `,
+      equationPrefixHtml: `${eqChunk(hlA(m('x² − 2x')))} ${m('+')} `,
       equationPrefixText: 'x² − 2x +',
       blankPlaceholder: '?',
       answerId: 'plus_1',
@@ -9820,7 +10219,7 @@ svg *:focus {
         options: [
           {
             id: 'yes',
-            label: 'Yes, O₁ = (1, 0)!',
+            label: 'Yes, O₁ = (1, 0)',
             isCorrect: true,
             feedback: 'Exact! Inside (x − 1)², h = +1; inside y², k = 0 — so O₁(1, 0) and r = 1!',
             sparkText: 'O₁(1, 0), r = 1',
@@ -9844,7 +10243,7 @@ svg *:focus {
       align: 'below',
       tone: 'ok',
       badge: 'O₁ & r Unlocked!',
-      equationHtml: `${hlA(`${O1}${m(' = (1, 0)')}`)} &nbsp;·&nbsp; ${hlB(m('r = 1'))}`,
+      equationHtml: `${eqChunk(hlA(`${O1}${m(' = (1, 0)')}`))} &nbsp;·&nbsp; ${eqChunk(hlB(m('r = 1')))}`,
       note: 'Saved to My Notes! Now aim a 90° ray straight from O₁(1, 0) into mirror x + y = 2.',
       equationUnlock: {
         id: 'eq_o1_r1',
@@ -9901,7 +10300,7 @@ svg *:focus {
       align: 'right',
       tone: 'b',
       prompt: 'From O₁(1, 0) to glass midpoint M(1.5, 0.5) is (+0.5, +0.5). Repeat that hop to land on O₂!',
-      equationPrefixHtml: `${hlB(O2)} ${m('= (1.5, 0.5) + (0.5, 0.5) =')}`,
+      equationPrefixHtml: `${eqChunk(`${hlB(O2)} ${m('=')}`)} ${eqChunk(m('(1.5, 0.5)'))} ${m('+')} ${eqChunk(m('(0.5, 0.5)'))} ${m('=')}`,
       equationPrefixText: 'O₂ =',
       blankPlaceholder: '(?, ?)',
       answerId: 'o2_2_1',
@@ -9946,17 +10345,17 @@ svg *:focus {
       badge: 'Step 5 · Tap-to-Expand',
       title: 'Build & Expand the Image Circle',
       solvedTitle: 'Option C Unlocked!',
-      eq1PrefixHtml: `${hlB(m('(x − 2)²'))} ${m('+')} `,
-      mysteryHtml: hlM(m('(y − 1)²')),
-      eq1SuffixHtml: ` ${m('=')} ${hlA(m('1²'))}`,
-      eq2RightHtml: ANS_EQ,
+      eq1PrefixHtml: `${eqChunk(hlB(m('(x − 2)²')))} ${m('+')} `,
+      mysteryHtml: eqChunk(hlM(m('(y − 1)²'))),
+      eq1SuffixHtml: ` ${eqChunk(`${m('=')} ${hlA(m('1²'))}`)}`,
+      eq2RightHtml: `${eqChunk(m('x² + y²'))} ${eqChunk(m('− 4x − 2y'))} ${eqChunk(m('+ 4 = 0'))}`,
       steps: [
         {
           id: 'standard_image',
           tapPrompt: 'Tap to plug O₂(2, 1) and r′ = 1 into standard circle form!',
           ctaLabel: '1 · Write Standard Form',
           cancelToken: 'O₂',
-          resultHtml: `${hlB(m('(x − 2)²'))} ${m('+')} ${hlM(m('(y − 1)²'))} ${m('= 1')}`,
+          resultHtml: `${eqChunk(hlB(m('(x − 2)²')))} ${m('+')} ${eqChunk(hlM(m('(y − 1)²')))} ${eqChunk(`${m('=')} ${hlA(m('1²'))}`)}`,
           note: 'Standard image circle locked! Now expand both binomial squares carefully.',
         },
         {
@@ -9964,14 +10363,14 @@ svg *:focus {
           tapPrompt: 'Tap to expand (x − 2)² and (y − 1)²!',
           ctaLabel: '2 · Expand Both Squares',
           cancelToken: '²',
-          resultHtml: `${m('x² − 4x + ')}${hlM(m('4'))}${m(' + y² − 2y + ')}${hlM(m('1'))}${m(' = ')}${hlA(m('1'))}`,
+          resultHtml: `${eqChunk(`${m('(x² − 4x + ')}${hlM(m('4'))}${m(')')}`)} ${m('+')} ${eqChunk(`${m('(y² − 2y + ')}${hlM(m('1'))}${m(')')}`)} ${eqChunk(`${m('= ')}${hlA(m('1'))}`)}`,
           note: 'Now collect the constants: 4 + 1 − 1 = +4!',
         },
         {
           id: 'collect_constant',
           tapPrompt: 'Tap to collect 4 + 1 − 1 = +4 and bloom Option C!',
           ctaLabel: '3 · Unlock Option C ✨',
-          resultHtml: `<strong>${ANS_BADGE}</strong>`,
+          resultHtml: `<strong>Option C:</strong> ${eqChunk(m('x² + y²'))} ${eqChunk(m('− 4x − 2y'))} ${eqChunk(m('+ 4 = 0'))}`,
           numericPill: 'O₂(2, 1), r′ = 1 → +4 constant → Option C!',
           note: 'Exact image circle: x² + y² − 4x − 2y + 4 = 0 (Option C)!',
           victoryCue: {
@@ -9987,7 +10386,7 @@ svg *:focus {
       equationUnlock: {
         id: 'final_circle_c',
         label: 'Reflected Image Circle (Option C)',
-        html: ANS_EQ,
+        html: `${eqChunk(m('x² + y²'))} ${eqChunk(m('− 4x − 2y'))} ${eqChunk(m('+ 4 = 0'))}`,
         plainEnglish: 'Expanding (x − 2)² + (y − 1)² = 1² yields Option C: x² + y² − 4x − 2y + 4 = 0!',
       },
       onSolvedCta: { label: 'Play the 3 Victory Twists ▶', target: 'stage_6' },
@@ -10001,6 +10400,7 @@ svg *:focus {
         {
           id: 'twist_radius2',
           tabLabel: '1 · Double r = 2',
+          shortTabLabel: '1 · 2r',
           anchor: 'o2_top',
           align: 'above',
           question: 'Double original radius to r = 2 (same O₁(1, 0), same x + y = 2) — where is O₂?',
@@ -10015,19 +10415,19 @@ svg *:focus {
           options: [
             {
               id: 'stays_2_1',
-              label: 'Stays at (2, 1)!',
+              label: 'Stays (2, 1)',
               isCorrect: true,
               feedback: 'Spot on! Radius only scales size to r′ = 2 — image center O₂ stays locked at (2, 1)!',
             },
             {
               id: 'doubles_4_2',
-              label: 'Doubles to (4, 2)',
+              label: 'Doubles (4, 2)',
               isCorrect: false,
               feedback: 'Growing radius never pushes center O₁ away from the mirror — O₂ stays at (2, 1)!',
             },
             {
               id: 'shifts_3_2',
-              label: 'Shifts to (3, 2)',
+              label: 'Shifts (3, 2)',
               isCorrect: false,
               feedback: 'Reflection of a dot depends only on O₁ and the mirror line — radius never shifts O₂!',
             },
@@ -10037,10 +10437,11 @@ svg *:focus {
         {
           id: 'twist_slide_mirror',
           tabLabel: '2 · Slide x + y = 4',
+          shortTabLabel: '2 · x+y=4',
           anchor: 'mirror_upper',
           align: 'right',
           question: '↔ Drag mirror k from 2 to 4 — watch O₂ glide cleanly from (2, 1) to (4, 3)!',
-          formulaHtml: `${m('x + y = k  ⇒  ')}${hlB(`${O2}${m(' = (k, k − 1)')}`)}`,
+          formulaHtml: `${eqChunk(m('x + y = k'))} ${m('⇒')} ${eqChunk(hlB(`${O2}${m(' = (k, k − 1)')}`))}`,
           sceneCue: {
             mode: 'twist_sandbox',
             params: { h1: 1, k1: 0, r: 1, mirrorK: 4, mirrorMode: 'xpy' },
@@ -10077,7 +10478,7 @@ svg *:focus {
           equationUnlock: {
             id: 'eq_slide_k',
             label: 'Sliding Mirror Law',
-            html: `${m('x + y = k  ⇒  (1, 0) ↦ (k, k − 1)')}`,
+            html: `${eqChunk(m('x + y = k'))} ${m('⇒')} ${eqChunk(m('(1, 0) ↦ (k, k − 1)'))}`,
             plainEnglish: 'Sliding the mirror to x + y = 4 shifts image center O₂ cleanly to (4, 3).',
           },
           deepDiveTarget: 'det_6_slide_mirror',
@@ -10085,6 +10486,7 @@ svg *:focus {
         {
           id: 'twist_mirror_yx',
           tabLabel: '3 · Mirror y = x',
+          shortTabLabel: '3 · y=x',
           anchor: 'o1_top',
           align: 'above',
           question: 'Switch mirror to y = x (same O₁(1, 0), r = 1) — new image center O₂?',
@@ -10099,19 +10501,19 @@ svg *:focus {
           options: [
             {
               id: 'center_0_1',
-              label: '(0, 1) → x² + y² − 2y = 0',
+              label: 'O₂ = (0, 1)',
               isCorrect: true,
               feedback: 'Exact! Reflecting in y = x swaps x ↔ y, sending (1, 0) to (0, 1) and x² + y² − 2y = 0!',
             },
             {
               id: 'center_neg1_0',
-              label: '(−1, 0)',
+              label: 'O₂ = (−1, 0)',
               isCorrect: false,
               feedback: '(−1, 0) reflects across the vertical y-axis, not the diagonal y = x!',
             },
             {
               id: 'center_1_1',
-              label: '(1, 1)',
+              label: 'O₂ = (1, 1)',
               isCorrect: false,
               feedback: '(1, 1) sits right ON y = x — hop all the way across to (0, 1)!',
             },
@@ -10127,8 +10529,8 @@ svg *:focus {
       anchor: 'equation_badge',
       align: 'center',
       title: 'You Mastered Image of a Circle! 🎉',
-      formulaHtml: ANS_BADGE,
-      universalHtml: `${m('x + y = k  ⇒  x′ = k − y,  y′ = k − x')}`,
+      formulaHtml: `<strong>Option C:</strong> ${eqChunk(m('x² + y²'))} ${eqChunk(m('− 4x − 2y'))} ${eqChunk(m('+ 4 = 0'))}`,
+      universalHtml: `${eqChunk(m('x + y = k'))} ${m('⇒')} ${eqChunk(m('x′ = k − y,'))} ${eqChunk(m('y′ = k − x'))}`,
       highlights: [
         'Complete square: (x − 1)² + y² = 1² → O₁(1, 0), r = 1',
         'Mirror hop across M(1.5, 0.5) (or x′ = 2 − y) → O₂(2, 1)',
@@ -10736,31 +11138,31 @@ svg *:focus {
       axisMinor: 'rgba(71, 85, 105, 0.17)',
       ink: '#0F172A',
       muted: '#475569',
-      cobalt: '#2563EB',
-      cobaltRgb: [37, 99, 235],
-      cobaltBright: '#1D4ED8',
-      cobaltGlow: 'rgba(37, 99, 235, 0.28)',
-      cobaltFill: 'rgba(37, 99, 235, 0.11)',
-      cobaltGhost: 'rgba(37, 99, 235, 0.28)',
-      amber: '#EA580C',
-      amberRgb: [234, 88, 12],
-      amberBright: '#C2410C',
-      amberGlow: 'rgba(234, 88, 12, 0.28)',
-      amberFill: 'rgba(234, 88, 12, 0.12)',
-      amberGhost: 'rgba(234, 88, 12, 0.30)',
-      emerald: '#059669',
-      emeraldRgb: [5, 150, 105],
-      emeraldBright: '#047857',
-      emeraldGlow: 'rgba(5, 150, 105, 0.28)',
-      emeraldFill: 'rgba(5, 150, 105, 0.12)',
-      coral: '#E11D48',
-      coralRgb: [225, 29, 72],
-      coralBright: '#BE123C',
-      coralGlow: 'rgba(225, 29, 72, 0.28)',
-      coralFill: 'rgba(225, 29, 72, 0.12)',
-      teal: '#0D9488',
-      tealGlow: 'rgba(13, 148, 136, 0.24)',
-      tealFill: 'rgba(13, 148, 136, 0.12)',
+      cobalt: '#1D4ED8',
+      cobaltRgb: [29, 78, 216],
+      cobaltBright: '#1E40AF',
+      cobaltGlow: 'rgba(29, 78, 216, 0.28)',
+      cobaltFill: 'rgba(29, 78, 216, 0.11)',
+      cobaltGhost: 'rgba(29, 78, 216, 0.28)',
+      amber: '#C2410C',
+      amberRgb: [194, 65, 12],
+      amberBright: '#9A3412',
+      amberGlow: 'rgba(194, 65, 12, 0.28)',
+      amberFill: 'rgba(194, 65, 12, 0.12)',
+      amberGhost: 'rgba(194, 65, 12, 0.30)',
+      emerald: '#047857',
+      emeraldRgb: [4, 120, 87],
+      emeraldBright: '#065F46',
+      emeraldGlow: 'rgba(4, 120, 87, 0.28)',
+      emeraldFill: 'rgba(4, 120, 87, 0.12)',
+      coral: '#BE123C',
+      coralRgb: [190, 18, 60],
+      coralBright: '#9F1239',
+      coralGlow: 'rgba(190, 18, 60, 0.28)',
+      coralFill: 'rgba(190, 18, 60, 0.12)',
+      teal: '#0F766E',
+      tealGlow: 'rgba(15, 118, 110, 0.24)',
+      tealFill: 'rgba(15, 118, 110, 0.12)',
       glassTop: 'rgba(37, 99, 235, 0.18)',
       glassMid: 'rgba(147, 197, 253, 0.14)',
       glassBot: 'rgba(29, 78, 216, 0.16)',
@@ -11096,7 +11498,9 @@ svg *:focus {
     this._placedBoxes = [];
     this._obstacleBoxes = [];
     this._lastPlacedLabels = [];
+    this._lastPlacedMode = null;
     this._lastGeom = null;
+    this._hasScrubbed = false;
 
     this._destroyed = false;
 
@@ -11104,7 +11508,9 @@ svg *:focus {
     this._resize();
     this._syncAnimationsImmediate();
     this._render();
-    this._ensureLoop();
+    if (!prefersReducedMotion() || this._hasActiveAnimations()) {
+      this._ensureLoop();
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -11158,6 +11564,12 @@ svg *:focus {
             self.canvas.style.cursor = 'default';
           }
         }
+        if (prefersReducedMotion()) {
+          const hoverKeys = Object.keys(self._hoverSprings);
+          for (let i = 0; i < hoverKeys.length; i++) {
+            self._hoverSprings[hoverKeys[i]] = hit === hoverKeys[i] ? 1 : 0;
+          }
+        }
         if (self._rafId === null) self._render();
       }
     };
@@ -11170,6 +11582,12 @@ svg *:focus {
         self._hoveredId = null;
         if (self.canvas && self.canvas.style) {
           self.canvas.style.cursor = 'default';
+        }
+        if (prefersReducedMotion()) {
+          const hoverKeys = Object.keys(self._hoverSprings);
+          for (let i = 0; i < hoverKeys.length; i++) {
+            self._hoverSprings[hoverKeys[i]] = 0;
+          }
         }
         if (self._rafId === null) self._render();
       }
@@ -11210,6 +11628,7 @@ svg *:focus {
             // ignore synthetic events
           }
         }
+        self._ensureLoop();
         if (typeof e.preventDefault === 'function') e.preventDefault();
         return;
       }
@@ -11278,6 +11697,8 @@ svg *:focus {
         if (typeof self.callbacks.onHotspotClick === 'function') {
           self.callbacks.onHotspotClick('mirror_line');
         }
+      } else if (self._rafId === null) {
+        self._render();
       }
     };
 
@@ -11291,6 +11712,9 @@ svg *:focus {
 
     this._onResize = function () {
       self._resize();
+      if (prefersReducedMotion()) {
+        self._syncAnimationsImmediate();
+      }
       if (self._rafId === null) self._render();
     };
 
@@ -11312,7 +11736,11 @@ svg *:focus {
         self._lastRafTs = null;
       } else {
         self._lastRafTs = nowMs();
-        self._ensureLoop();
+        if (!prefersReducedMotion() || self._hasActiveAnimations()) {
+          self._ensureLoop();
+        } else {
+          self._render();
+        }
       }
     };
     if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
@@ -11441,10 +11869,10 @@ svg *:focus {
   // Safe Zone & Coordinate Projection Geometry
   // -------------------------------------------------------------------------
   MirrorCanvas.prototype._defaultSafeZone = function () {
-    const compact = this.width < 520 || this.height < 420;
+    const compact = this.width <= 768 || this.height < 420;
     return {
       top: compact ? 64 : 74,
-      bottom: compact ? 112 : 96,
+      bottom: compact ? 118 : 96,
       left: compact ? 14 : 24,
       right: compact ? 14 : 24
     };
@@ -11469,8 +11897,41 @@ svg *:focus {
     const arenaH = Math.max(140, H - safe.top - safe.bottom);
     const arenaCX = safe.left + arenaW * 0.5;
     const arenaCY = safe.top + arenaH * 0.5;
-    const compact = W < 520 || H < 420;
+    const compact = W <= 768 || H < 420;
     const m = this.mode;
+
+    const isSplitMobile =
+      compact &&
+      (m === 'overview_3d' ||
+        m === 'clue_beacons' ||
+        m === 'path_race' ||
+        m === 'complete_square' ||
+        m === 'mirror_normal' ||
+        m === 'shortcut_swap' ||
+        m === 'twist_sandbox' ||
+        m === 'mirror_yx');
+
+    const isStage6 = m === 'twist_sandbox' || m === 'mirror_yx';
+    let spotTop = safe.top;
+    let spotBottom = H - safe.bottom;
+    let frameH = arenaH;
+    let frameCY = arenaCY;
+
+    if (isSplitMobile) {
+      spotTop = isStage6
+        ? safe.top >= 98
+          ? safe.top + 8
+          : safe.top + 58
+        : safe.top + 12;
+      const rawSpotBottom = Math.min(H * 0.46, H - safe.bottom - 290);
+      spotBottom = clamp(
+        rawSpotBottom,
+        Math.min(spotTop + 140, H - safe.bottom - 60),
+        H - safe.bottom - (isStage6 ? 56 : 24)
+      );
+      frameH = Math.max(120, spotBottom - spotTop);
+      frameCY = spotTop + frameH * 0.5;
+    }
 
     // World window bounds per mode
     let xMin = -2.5;
@@ -11481,37 +11942,83 @@ svg *:focus {
     let centerOffsetY = 0;
 
     if (m === 'overview_3d' || m === 'constellation_bg') {
-      xMin = -2.5;
-      xMax = 4.5;
-      yMin = -2.0;
-      yMax = 3.5;
-      targetTilt = m === 'overview_3d' ? 0.56 : 0.68;
-      centerOffsetY = m === 'overview_3d' ? arenaH * (compact ? 0.08 : 0.09) : 0;
+      if (isSplitMobile && m === 'overview_3d') {
+        xMin = -1.7;
+        xMax = 3.7;
+        yMin = -1.4;
+        yMax = 2.9;
+        targetTilt = 0.56;
+        centerOffsetY = frameH * 0.06;
+      } else {
+        xMin = -2.5;
+        xMax = 4.5;
+        yMin = -2.0;
+        yMax = 3.5;
+        targetTilt = m === 'overview_3d' ? 0.56 : 0.68;
+        centerOffsetY = m === 'overview_3d' ? arenaH * (compact ? 0.08 : 0.09) : 0;
+      }
     } else if (m === 'clue_beacons') {
-      xMin = -1.6;
-      xMax = 4.0;
-      yMin = -1.5;
-      yMax = 3.1;
+      if (isSplitMobile) {
+        xMin = -1.2;
+        xMax = 3.4;
+        yMin = -1.4;
+        yMax = 2.7;
+      } else {
+        xMin = -1.6;
+        xMax = 4.0;
+        yMin = -1.5;
+        yMax = 3.1;
+      }
       targetTilt = 1.0;
     } else if (m === 'path_race') {
-      xMin = -2.8;
-      xMax = 4.6;
-      yMin = -2.4;
-      yMax = 3.6;
+      if (isSplitMobile) {
+        if (this._activeGhostKind === 'D') {
+          xMin = -3.2;
+          xMax = 4.4;
+          yMin = -2.2;
+          yMax = 3.4;
+        } else {
+          xMin = -1.4;
+          xMax = 4.4;
+          yMin = -1.5;
+          yMax = 3.3;
+        }
+        centerOffsetY = -2;
+      } else {
+        xMin = -2.8;
+        xMax = 4.6;
+        yMin = -2.4;
+        yMax = 3.6;
+        centerOffsetY = -6;
+      }
       targetTilt = 1.0;
-      centerOffsetY = compact ? -4 : -6;
     } else if (m === 'complete_square') {
-      xMin = -2.3;
-      xMax = 3.5;
-      yMin = -1.9;
-      yMax = 2.2;
+      if (isSplitMobile) {
+        xMin = -1.5;
+        xMax = 3.1;
+        yMin = -1.5;
+        yMax = 1.9;
+        centerOffsetY = 0;
+      } else {
+        xMin = -2.3;
+        xMax = 3.5;
+        yMin = -1.9;
+        yMax = 2.2;
+        centerOffsetY = -8;
+      }
       targetTilt = 1.0;
-      centerOffsetY = compact ? -4 : -8;
     } else if (m === 'mirror_normal' || m === 'shortcut_swap') {
-      xMin = compact ? -2.4 : -5.4;
-      xMax = 4.2;
-      yMin = -2.2;
-      yMax = 3.3;
+      if (isSplitMobile) {
+        xMin = -1.2;
+        xMax = 3.8;
+        yMin = -1.5;
+        yMax = 2.8;
+      } else {
+        xMin = -5.4;
+        xMax = 4.2;
+        yMin = -2.2;
+        yMax = 3.3;
+      }
       targetTilt = 1.0;
     } else if (m === 'algebra_fusion') {
       xMin = -1.8;
@@ -11520,21 +12027,45 @@ svg *:focus {
       yMax = 3.2;
       targetTilt = 1.0;
     } else if (m === 'twist_sandbox') {
-      const spanR = Math.max(1, this.params.r);
-      const kShift = Math.max(0, this.params.k - 2) * 0.5;
-      xMin = -1.8 - (spanR - 1) * 0.7;
-      xMax = 4.4 + (spanR - 1) * 0.9 + kShift;
-      yMin = -2.1 - (spanR - 1) * 0.7;
-      yMax = 3.4 + (spanR - 1) * 0.9 + kShift;
+      if (isSplitMobile) {
+        const sol = this.solution || this._solveCurrent();
+        const pad = 0.72;
+        const minCX = Math.min(sol.origCenter.x - sol.r, sol.imageCenter.x - sol.imageRadius, 0);
+        const maxCX = Math.max(sol.origCenter.x + sol.r, sol.imageCenter.x + sol.imageRadius, 3.0);
+        const minCY = Math.min(sol.origCenter.y - sol.r, sol.imageCenter.y - sol.imageRadius, -1.0);
+        const maxCY = Math.max(sol.origCenter.y + sol.r, sol.imageCenter.y + sol.imageRadius, 2.2);
+        xMin = minCX - pad;
+        xMax = maxCX + pad;
+        yMin = minCY - pad;
+        yMax = maxCY + pad;
+        centerOffsetY = -2;
+      } else {
+        // Desktop right-half framing so Stage 6 Twist card sits unobstructed in open left arena
+        const spanR = Math.max(1, this.params.r);
+        const kShift = Math.max(0, this.params.k - 2) * 0.65;
+        xMin = -5.6 - (spanR - 1) * 1.1;
+        xMax = 4.6 + (spanR - 1) * 1.0 + kShift;
+        yMin = -2.3 - (spanR - 1) * 0.8;
+        yMax = 3.6 + (spanR - 1) * 0.9 + kShift;
+        centerOffsetY = -14;
+      }
       targetTilt = 1.0;
-      centerOffsetY = compact ? -14 : -18;
     } else if (m === 'mirror_yx') {
-      xMin = -1.8;
-      xMax = 3.0;
-      yMin = -1.8;
-      yMax = 3.0;
+      if (isSplitMobile) {
+        xMin = -1.6;
+        xMax = 2.8;
+        yMin = -1.5;
+        yMax = 2.6;
+        centerOffsetY = -2;
+      } else {
+        // Desktop right-half framing so Twist 3 card sits unobstructed in open left arena
+        xMin = -5.2;
+        xMax = 3.2;
+        yMin = -2.0;
+        yMax = 3.2;
+        centerOffsetY = -12;
+      }
       targetTilt = 1.0;
-      centerOffsetY = compact ? -10 : -14;
     } else if (m === 'mirror_fold_3d') {
       xMin = -1.6;
       xMax = 4.2;
@@ -11545,14 +12076,22 @@ svg *:focus {
 
     const spanX = Math.max(2, xMax - xMin);
     const spanY = Math.max(2, yMax - yMin);
-    const scaleX = (arenaW * (compact ? 0.88 : 0.82)) / spanX;
-    const scaleY = (arenaH * (compact ? 0.82 : 0.78)) / (spanY * Math.max(0.54, targetTilt));
-    const targetScale = clamp(Math.min(scaleX, scaleY), compact ? 34 : 46, compact ? 92 : 124);
+    const activeH = isSplitMobile ? frameH : arenaH;
+    const activeCY = isSplitMobile ? frameCY : arenaCY;
+    const scaleX = (arenaW * (isSplitMobile ? 0.88 : compact ? 0.88 : 0.82)) / spanX;
+    const scaleY =
+      (activeH * (isSplitMobile ? 0.80 : compact ? 0.82 : 0.78)) /
+      (spanY * Math.max(0.54, targetTilt));
+    const targetScale = clamp(
+      Math.min(scaleX, scaleY),
+      isSplitMobile ? 20 : compact ? 32 : 46,
+      compact ? 84 : 124
+    );
 
     const midWX = (xMin + xMax) * 0.5;
     const midWY = (yMin + yMax) * 0.5;
     const targetOriginX = arenaCX - midWX * targetScale;
-    const targetOriginY = arenaCY + centerOffsetY + midWY * targetScale * targetTilt;
+    const targetOriginY = activeCY + centerOffsetY + midWY * targetScale * targetTilt;
 
     return {
       safe,
@@ -11563,6 +12102,9 @@ svg *:focus {
       arenaCX,
       arenaCY,
       compact,
+      isSplitMobile,
+      spotTop,
+      spotBottom,
       xMin,
       xMax,
       yMin,
@@ -11592,6 +12134,9 @@ svg *:focus {
       arenaCX: target.arenaCX,
       arenaCY: target.arenaCY,
       compact: target.compact,
+      isSplitMobile: target.isSplitMobile,
+      spotTop: target.spotTop,
+      spotBottom: target.spotBottom,
       xMin: target.xMin,
       xMax: target.xMax,
       yMin: target.yMin,
@@ -11663,7 +12208,7 @@ svg *:focus {
       this.params.b = DEFAULT_PARAMS.b;
     }
     this.solution = this._solveCurrent();
-    if (typeof requestAnimationFrame === 'undefined') {
+    if (typeof requestAnimationFrame === 'undefined' || prefersReducedMotion()) {
       this._syncAnimationsImmediate();
     }
     if (this._rafId === null) this._render();
@@ -11713,6 +12258,7 @@ svg *:focus {
       this.setGhostPreview(null);
     }
     if (this.mode !== prevMode) {
+      this._hasScrubbed = false;
       if (this.mode !== 'twist_sandbox' && this.mode !== 'mirror_yx') {
         this.hideBreakReadout = false;
       }
@@ -11783,6 +12329,7 @@ svg *:focus {
       this.stopSegment();
     }
     this.progress = clamp(Number.isFinite(p) ? Number(p) : 0, 0, 1);
+    this._hasScrubbed = true;
     this.solution = this._solveCurrent();
     if (this._rafId === null) this._render();
     this._emitTelemetry();
@@ -11797,6 +12344,7 @@ svg *:focus {
     if (this._destroyed) return;
     this._clearSegmentState();
     if (this.progress >= 0.998) this.progress = 0;
+    this._hasScrubbed = false;
     this.isPlaying = true;
     this._ensureLoop();
     this._emitTelemetry();
@@ -11818,9 +12366,13 @@ svg *:focus {
     this._clearSegmentState();
     this.isPlaying = false;
     this.progress = 0;
+    this._hasScrubbed = false;
     this._paramTween = null;
     this.params = Object.assign({}, DEFAULT_PARAMS);
     this.solution = this._solveCurrent();
+    if (typeof requestAnimationFrame === 'undefined' || prefersReducedMotion()) {
+      this._syncAnimationsImmediate();
+    }
     if (this._rafId === null) this._render();
     this._emitTelemetry();
   };
@@ -12154,11 +12706,18 @@ svg *:focus {
   // -------------------------------------------------------------------------
   MirrorCanvas.prototype._computeFoldLayout = function (geom) {
     const { W, H, safe, compact, arenaCX } = geom;
-    const midY = Math.max(safe.top + 124, H * 0.262);
-    const foldR = clamp(compact ? 46 : 62, 36, compact ? 54 : 74);
-    const offsetD = foldR * (compact ? 0.94 : 1.08);
-    const glassHalfH = foldR * (compact ? 1.18 : 1.24);
-    const glassTiltX = compact ? 18 : 26;
+    const offsetRatio = compact ? 1.24 : 1.32;
+    const maxFoldR = Math.max(30, (W - 28) / (2 * (1 + offsetRatio)));
+    const baseFoldR = compact ? (H <= 760 ? 44 : 48) : 62;
+    const foldR = clamp(Math.min(baseFoldR, maxFoldR), 30, compact ? 52 : 70);
+    const offsetD = foldR * offsetRatio;
+    const glassHalfH = foldR * (compact ? 1.12 : 1.20);
+    const glassTiltX = compact ? 16 : 24;
+    const midY = compact
+      ? H <= 760
+        ? Math.max(safe.top + 82, H * 0.215)
+        : Math.max(safe.top + 96, H * 0.232)
+      : Math.max(safe.top + 124, H * 0.262);
     const leftX = arenaCX - offsetD;
     const rightX = arenaCX + offsetD;
     return {
@@ -12214,9 +12773,20 @@ svg *:focus {
 
     if (this.mode === 'mirror_fold_3d') {
       const fl = this._computeFoldLayout(geom);
+      const foldBlend = clamp(this._foldT, 0, 1);
+      const ryFold = fl.foldR * lerp(1.0, 0.72, foldBlend);
+      const dPillY = fl.midY + ryFold + (compact ? 16 : 18);
+      const rigidY = Math.max(
+        dPillY + (compact ? 26 : 30),
+        fl.midY + fl.glassHalfH + (compact ? 24 : 30)
+      );
+      const rigidBottomY = rigidY + 15;
       const cardBelowY = Math.min(
         H - safe.bottom - 20,
-        fl.midY + fl.glassHalfH + (compact ? 42 : 52)
+        Math.max(
+          fl.midY + fl.glassHalfH + (compact ? 80 : 56),
+          rigidBottomY + (compact ? 38 : 24)
+        )
       );
       return {
         stage_center: makeAnchor(fl.cx, fl.midY),
@@ -12245,9 +12815,8 @@ svg *:focus {
     } else {
       const a = sol.params.a;
       const b = sol.params.b;
-      const k = sol.params.k;
       const norm = Math.hypot(a, b) || 1;
-      // Offset 1.6 units along (-b/norm, a/norm) from foot
+      // Offset 1.65 units along (-b/norm, a/norm) from foot
       mLineWorld = {
         x: sol.foot.x - (b / norm) * 1.65,
         y: sol.foot.y + (a / norm) * 1.65
@@ -12300,12 +12869,29 @@ svg *:focus {
     const pBeaconMirror = pMirrorLine;
 
     // Stage center and card_below
+    const isStage6 = this.mode === 'twist_sandbox' || this.mode === 'mirror_yx';
     const stageCX = geom.arenaCX;
-    const stageCY = geom.arenaCY;
-    const cardBelowY = Math.min(
-      H - safe.bottom - 20,
-      Math.max(pO1.y, pO2.y) + geom.scale * sol.r * geom.tilt + (compact ? 26 : 34)
+    const stageCY = geom.isSplitMobile ? (geom.spotTop + geom.spotBottom) * 0.5 : geom.arenaCY;
+    const cardBelowY = geom.isSplitMobile
+      ? Math.min(H - safe.bottom - 20, geom.spotBottom + (isStage6 ? 10 : 12))
+      : Math.min(
+          H - safe.bottom - 20,
+          Math.max(pO1.y, pO2.y) + geom.scale * sol.r * geom.tilt + (compact ? 26 : 34)
+        );
+
+    // Stage 6 twist_center: on desktop sit cleanly left of left-most circle rim (open left arena); on mobile dock at card_below
+    const leftRimX = Math.min(
+      pO1.x - geom.scale * sol.r,
+      pO2.x - geom.scale * sol.imageRadius
     );
+    const pTwistCenter = isStage6
+      ? compact
+        ? { x: stageCX, y: cardBelowY }
+        : {
+            x: clamp(leftRimX - 24, safe.left + 180, geom.arenaCX + 40),
+            y: geom.arenaCY - 12
+          }
+      : { x: pO2.x, y: pO2.y };
 
     return {
       stage_center: makeAnchor(stageCX, stageCY),
@@ -12319,7 +12905,7 @@ svg *:focus {
       ray_normal: makeAnchor(pRayNormal.x, pRayNormal.y),
       beacon_circle: makeAnchor(pBeaconCircle.x, pBeaconCircle.y),
       beacon_mirror: makeAnchor(pBeaconMirror.x, pBeaconMirror.y),
-      twist_center: makeAnchor(pO2.x, pO2.y)
+      twist_center: makeAnchor(pTwistCenter.x, pTwistCenter.y)
     };
   };
 
@@ -12549,6 +13135,30 @@ svg *:focus {
     }
   };
 
+  MirrorCanvas.prototype._hasActiveAnimations = function () {
+    if (
+      this.isPlaying ||
+      this._segment ||
+      this._paramTween ||
+      this._isDraggingMirror ||
+      this._flash ||
+      this._backdropPulse
+    ) {
+      return true;
+    }
+    if (
+      this._sparks.length > 0 ||
+      this._particles.length > 0 ||
+      this._shockwaves.length > 0
+    ) {
+      return true;
+    }
+    if (this._modeEnterT < 0.999) {
+      return true;
+    }
+    return false;
+  };
+
   MirrorCanvas.prototype._ensureLoop = function () {
     if (this._destroyed || this._rafId !== null) return;
     if (typeof document !== 'undefined' && document.hidden) return;
@@ -12575,8 +13185,14 @@ svg *:focus {
         self._pendingSegmentComplete = null;
         doneCb();
       }
-      if (!self._destroyed && !(typeof document !== 'undefined' && document.hidden)) {
+      const keepRunning =
+        !self._destroyed &&
+        !(typeof document !== 'undefined' && document.hidden) &&
+        (!prefersReducedMotion() || self._hasActiveAnimations());
+      if (keepRunning) {
         self._rafId = requestAnimationFrame(tick);
+      } else {
+        self._lastRafTs = null;
       }
     };
     this._rafId = requestAnimationFrame(tick);
@@ -12834,10 +13450,17 @@ svg *:focus {
     const boxH = 18 + padY * 2;
 
     const safe = this._lastSafeZone || this._getEffectiveSafeZone();
+    const geom = this._lastGeom;
     const safeLeft = safe.left + 4;
     const safeRight = this.width - safe.right - 4;
-    const safeTop = safe.top + 4;
-    const safeBottom = this.height - safe.bottom - 4;
+    const safeTop =
+      geom && geom.isSplitMobile && !o.allowBelowSpot
+        ? Math.max(safe.top + 2, geom.spotTop - 6)
+        : safe.top + 4;
+    const safeBottom =
+      geom && geom.isSplitMobile && !o.allowBelowSpot
+        ? Math.min(this.height - safe.bottom - 4, geom.spotBottom + 2)
+        : this.height - safe.bottom - 4;
 
     let initLeft =
       align === 'left' ? cx : align === 'right' ? cx - boxW : cx - boxW * 0.5;
@@ -13143,8 +13766,47 @@ svg *:focus {
     this._drawArrow(xL.x, xL.y, xR.x, xR.y, pal.axis, 1.5, null, null, 0.9);
     this._drawArrow(yB.x, yB.y, yT.x, yT.y, pal.axis, 1.5, null, null, 0.9);
 
-    // Axis ticks & subtle integer markers
+    // Axis ticks & subtle integer markers (faded cleanly within 26px of active dots or placed pills)
     if (!o.hideTicks) {
+      const avoidPts = [];
+      const sol = this.solution;
+      if (sol) {
+        avoidPts.push(this._worldToScreen(sol.origCenter.x, sol.origCenter.y, 0, geom));
+        if (this.mode !== 'complete_square' && this.mode !== 'clue_beacons') {
+          avoidPts.push(this._worldToScreen(sol.imageCenter.x, sol.imageCenter.y, 0, geom));
+          avoidPts.push(this._worldToScreen(sol.foot.x, sol.foot.y, 0, geom));
+        }
+      }
+      if (Array.isArray(o.avoidPts)) {
+        for (let i = 0; i < o.avoidPts.length; i++) {
+          avoidPts.push(o.avoidPts[i]);
+        }
+      }
+      const prevBoxes =
+        this._lastPlacedMode === this.mode && Array.isArray(this._lastPlacedLabels)
+          ? this._lastPlacedLabels
+          : [];
+
+      const computeTickAlpha = function (tx, ty) {
+        let minD = Infinity;
+        for (let i = 0; i < avoidPts.length; i++) {
+          const ap = avoidPts[i];
+          if (!ap) continue;
+          const d = Math.hypot(tx - ap.x, ty - ap.y);
+          if (d < minD) minD = d;
+        }
+        for (let i = 0; i < prevBoxes.length; i++) {
+          const b = prevBoxes[i];
+          const nx = clamp(tx, b.left, b.left + b.width);
+          const ny = clamp(ty, b.top, b.top + b.height);
+          const d = Math.hypot(tx - nx, ty - ny);
+          if (d < minD) minD = d;
+        }
+        if (minD < 15) return 0;
+        if (minD < 26) return clamp((minD - 15) / 11, 0, 1);
+        return 1;
+      };
+
       ctx.font = FONT_MONO;
       ctx.fillStyle = pal.muted;
       ctx.textAlign = 'center';
@@ -13159,7 +13821,13 @@ svg *:focus {
         ctx.lineWidth = 1.2;
         ctx.stroke();
         if (!geom.compact || x % 2 === 0 || x === 1 || x === 2) {
-          ctx.fillText(String(x), p.x, p.y + 6);
+          const tAlpha = computeTickAlpha(p.x, p.y + 12);
+          if (tAlpha > 0.08) {
+            ctx.save();
+            ctx.globalAlpha *= tAlpha;
+            ctx.fillText(String(x), p.x, p.y + 6);
+            ctx.restore();
+          }
         }
       }
       ctx.textAlign = 'right';
@@ -13174,7 +13842,13 @@ svg *:focus {
         ctx.lineWidth = 1.2;
         ctx.stroke();
         if (!geom.compact || y % 2 === 0 || y === 1 || y === 2) {
-          ctx.fillText(String(y), p.x - 7, p.y);
+          const tAlpha = computeTickAlpha(p.x - 11, p.y);
+          if (tAlpha > 0.08) {
+            ctx.save();
+            ctx.globalAlpha *= tAlpha;
+            ctx.fillText(String(y), p.x - 7, p.y);
+            ctx.restore();
+          }
         }
       }
 
@@ -13521,15 +14195,43 @@ svg *:focus {
     }
   };
 
-  MirrorCanvas.prototype._drawBottomTelemetryRail = function (geom, leftText, rightText, accentColor) {
+  MirrorCanvas.prototype._drawBottomTelemetryRail = function (
+    geom,
+    leftText,
+    rightText,
+    accentColor,
+    compactText
+  ) {
     const ctx = this.ctx;
     const pal = PALETTES[this.theme];
     const safe = geom.safe;
     const compact = geom.compact;
-    const railH = compact ? 40 : 44;
-    const railW = Math.min(geom.arenaW - 12, compact ? geom.arenaW - 8 : 560);
-    const railLeft = geom.arenaCX - railW * 0.5;
-    const railTop = geom.H - safe.bottom - railH - 4;
+
+    function fitString(str, maxW) {
+      const s = String(str || '');
+      if (!s || !ctx.measureText || maxW <= 20) return s;
+      if (ctx.measureText(s).width <= maxW) return s;
+      let lo = 1;
+      let hi = s.length;
+      while (lo < hi) {
+        const mid = Math.ceil((lo + hi) * 0.5);
+        const cand = s.slice(0, mid).trimEnd() + '…';
+        if (ctx.measureText(cand).width <= maxW) lo = mid;
+        else hi = mid - 1;
+      }
+      return s.slice(0, Math.max(1, lo)).trimEnd() + '…';
+    }
+
+    const railH = compact ? 30 : 44;
+    const railW = compact
+      ? Math.max(200, Math.min(geom.W - 24, 366))
+      : Math.min(geom.arenaW - 12, 620);
+    const railLeft = compact ? (geom.W - railW) * 0.5 : geom.arenaCX - railW * 0.5;
+    const railTop =
+      compact && geom.isSplitMobile
+        ? Math.min(geom.H - safe.bottom - railH - 4, geom.spotBottom + 3)
+        : geom.H - safe.bottom - railH - 4;
+    const radius = compact ? 10 : 12;
 
     this._obstacleBoxes.push({
       left: railLeft - 4,
@@ -13539,7 +14241,7 @@ svg *:focus {
     });
 
     ctx.save();
-    roundRectPath(ctx, railLeft, railTop, railW, railH, 12);
+    roundRectPath(ctx, railLeft, railTop, railW, railH, radius);
     ctx.shadowColor = pal.pillShadow;
     ctx.shadowBlur = 8;
     ctx.shadowOffsetY = 2;
@@ -13548,32 +14250,49 @@ svg *:focus {
     ctx.restore();
 
     ctx.save();
-    roundRectPath(ctx, railLeft, railTop, railW, railH, 12);
+    roundRectPath(ctx, railLeft, railTop, railW, railH, radius);
     ctx.strokeStyle = accentColor || pal.railBorder;
     ctx.lineWidth = 1.3;
     ctx.stroke();
 
     // Specular hairline
     ctx.beginPath();
-    ctx.moveTo(railLeft + 12, railTop + 0.8);
-    ctx.lineTo(railLeft + railW - 12, railTop + 0.8);
+    ctx.moveTo(railLeft + radius, railTop + 0.8);
+    ctx.lineTo(railLeft + railW - radius, railTop + 0.8);
     ctx.strokeStyle = pal.pillHighlight;
     ctx.lineWidth = 1;
     ctx.stroke();
 
     const textY = railTop + railH * 0.5 + 0.5;
-    const padX = 14;
-    ctx.font = compact ? FONT_UI_SM : FONT_UI;
-    ctx.fillStyle = accentColor || pal.ink;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(leftText, railLeft + padX, textY);
+    if (compact) {
+      const single = compactText || leftText || '';
+      ctx.font = FONT_UI_SM;
+      ctx.fillStyle = accentColor || pal.ink;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(fitString(single, railW - 20), railLeft + railW * 0.5, textY);
+    } else {
+      const padX = 14;
+      let rightW = 0;
+      if (rightText) {
+        ctx.font = FONT_MONO;
+        rightW = ctx.measureText
+          ? Math.ceil(ctx.measureText(rightText).width)
+          : rightText.length * 7.2;
+      }
+      const leftMaxW = Math.max(80, railW - padX * 2 - (rightW > 0 ? rightW + 16 : 0));
+      ctx.font = FONT_UI;
+      ctx.fillStyle = accentColor || pal.ink;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(fitString(leftText, leftMaxW), railLeft + padX, textY);
 
-    if (rightText) {
-      ctx.font = FONT_MONO;
-      ctx.fillStyle = pal.muted;
-      ctx.textAlign = 'right';
-      ctx.fillText(rightText, railLeft + railW - padX, textY);
+      if (rightText) {
+        ctx.font = FONT_MONO;
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = 'right';
+        ctx.fillText(rightText, railLeft + railW - padX, textY);
+      }
     }
     ctx.restore();
   };
@@ -13855,18 +14574,41 @@ svg *:focus {
     ctx.stroke();
     ctx.restore();
 
-    // 4. Live 3D Folding Circle sweeping cleanly over the glass mirror when fold3D is active!
+    // 4. Live 3D Rigid-Hinge Folding Circle sweeping cleanly over the glass mirror when fold3D is active!
+    const topShift = glassTiltX * foldBlend;
     if (foldBlend > 0.04) {
-      // Smooth continuous fold cycle or progress-driven sweep
-      const sweepPhase = this.isPlaying || this._segment
+      // Drive sweepPhase directly from this.progress whenever scrubbed/playing/progress > 0.001
+      const reduced = prefersReducedMotion();
+      const useProgress =
+        this.progress > 0.001 || this._hasScrubbed || this.isPlaying || Boolean(this._segment);
+      const sweepPhase = useProgress
         ? clamp(this.progress, 0, 1)
-        : 0.5 - 0.5 * Math.cos(this._ambientTime * 1.15);
-      const foldAng = sweepPhase * Math.PI; // 0 (left) -> π/2 (vertical over glass) -> π (right)
+        : reduced
+          ? 0.5
+          : 0.5 - 0.5 * Math.cos(this._ambientTime * 1.15);
+      const foldAng = sweepPhase * Math.PI; // 0 (left) -> π/2 (vertical pinned to seam) -> π (right)
       const cosA = Math.cos(foldAng);
       const sinA = Math.sin(foldAng);
       const curCenterX = cx - fl.offsetD * cosA;
-      const liftZ = sinA * foldR * 0.62 * foldBlend;
-      const curRx = Math.max(4, Math.abs(cosA) * foldR);
+
+      // Soft elliptical floor shadow underneath the sweeping ring
+      const shadowCol = isDark ? '#020617' : '#0F172A';
+      if (sinA > 0.04) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(
+          curCenterX,
+          midY + 4,
+          Math.max(10, Math.abs(cosA) * foldR * 0.94),
+          ry * 0.68,
+          0,
+          0,
+          Math.PI * 2
+        );
+        ctx.fillStyle = withAlpha(shadowCol, (isDark ? 0.30 : 0.14) * sinA * foldBlend);
+        ctx.fill();
+        ctx.restore();
+      }
 
       // Luminous parabolic fold arc ribbon from left center over the mirror to right center
       ctx.save();
@@ -13875,17 +14617,32 @@ svg *:focus {
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.moveTo(leftX, midY);
-      ctx.quadraticCurveTo(cx, midY - foldR * 1.25 * foldBlend, rightX, midY);
+      ctx.quadraticCurveTo(cx, midY - foldR * 1.18 * foldBlend, rightX, midY);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
 
-      // Sweeping translucent folding ring
+      // Rigid-hinge 3D folding ring: inner chord stays pinned to the glass seam (hingeTop–hingeRight)
+      const innerGap = Math.max(0, fl.offsetD - foldR);
+      const steps = 48;
       ctx.save();
-      ctx.globalAlpha *= 0.68 * foldBlend * (0.35 + 0.65 * sinA);
+      ctx.globalAlpha *= 0.74 * foldBlend * (0.38 + 0.62 * sinA);
       ctx.beginPath();
-      ctx.ellipse(curCenterX, midY - liftZ, curRx, ry, 0, 0, Math.PI * 2);
-      ctx.fillStyle = withAlpha(pal.teal, 0.14);
+      for (let s = 0; s <= steps; s++) {
+        const th = (Math.PI * 2 * s) / steps;
+        const lx = -fl.offsetD + foldR * Math.cos(th);
+        const ly = foldR * Math.sin(th);
+        // Inner edge (closest to glass) stays pinned at midY while outer edge sweeps rigidly over the glass
+        const distFromInner = Math.max(0, -lx - innerGap);
+        const lift = distFromInner * sinA * 0.44 * foldBlend;
+        const hingeShear = (ly / Math.max(1, foldR)) * topShift * 0.56 * sinA;
+        const px = cx + lx * cosA + hingeShear;
+        const py = midY + ly * yTilt - lift;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = withAlpha(pal.teal, 0.16);
       ctx.fill();
       ctx.strokeStyle = pal.emeraldBright;
       ctx.lineWidth = 2.2;
@@ -13952,13 +14709,52 @@ svg *:focus {
     ctx.strokeRect(cx - 11, midY - 11, 11, 11);
     ctx.restore();
 
+    // Subtle lower dimension ticks below the normal rays linking O₁—M and M—O₂ to the d = 1/√2 badges
+    const dimY = midY + ry + (compact ? 6 : 8);
+    ctx.save();
+    ctx.strokeStyle = withAlpha(pal.amber, 0.45);
+    ctx.lineWidth = 1.1;
+    // Left bracket: leftX to cx - 10
+    ctx.beginPath();
+    ctx.moveTo(leftX, dimY - 3);
+    ctx.lineTo(leftX, dimY + 2);
+    ctx.moveTo(leftX, dimY);
+    ctx.lineTo(cx - 10, dimY);
+    ctx.moveTo(cx - 10, dimY - 3);
+    ctx.lineTo(cx - 10, dimY + 2);
+    // Right bracket: cx + 10 to rightX
+    ctx.moveTo(cx + 10, dimY - 3);
+    ctx.lineTo(cx + 10, dimY + 2);
+    ctx.moveTo(cx + 10, dimY);
+    ctx.lineTo(rightX, dimY);
+    ctx.moveTo(rightX, dimY - 3);
+    ctx.lineTo(rightX, dimY + 2);
+    ctx.stroke();
+    ctx.restore();
+
     // 6. Elevated 3D Crystalline Glass Mirror Sheet along center hinge axis
-    const topShift = glassTiltX * foldBlend;
     const sheetHalfW = lerp(4, 16, foldBlend);
     const pTL = { x: cx - topShift - sheetHalfW, y: midY - glassHalfH };
     const pTR = { x: cx - topShift + sheetHalfW, y: midY - glassHalfH };
     const pBR = { x: cx + topShift + sheetHalfW, y: midY + glassHalfH };
     const pBL = { x: cx + topShift - sheetHalfW, y: midY + glassHalfH };
+
+    // Soft elliptical ground shadow beneath the upright glass sheet
+    ctx.save();
+    const gShadowCol = isDark ? '#020617' : '#0F172A';
+    ctx.beginPath();
+    ctx.ellipse(
+      cx + topShift * 0.65,
+      midY + glassHalfH + 2,
+      sheetHalfW * 1.45,
+      4.5,
+      0,
+      0,
+      Math.PI * 2
+    );
+    ctx.fillStyle = withAlpha(gShadowCol, isDark ? 0.34 : 0.14);
+    ctx.fill();
+    ctx.restore();
 
     ctx.save();
     const specShift = clamp(this._parallaxX * 14, -14, 14);
@@ -13976,6 +14772,29 @@ svg *:focus {
     ctx.fillStyle = gGrad;
     ctx.fill();
 
+    // Clipped parallax Fresnel diagonal specular streaks inside glass pane
+    ctx.save();
+    ctx.clip();
+    const fresnelDrift = this._parallaxX * 12 + Math.sin(this._ambientTime * 1.05) * 5;
+    for (let s = 0; s < 3; s++) {
+      const u = 0.2 + s * 0.3;
+      const syTop = lerp(pTL.y, pBL.y, u);
+      const sxTop = lerp(pTL.x, pBL.x, u) - 18 + fresnelDrift;
+      const sxBot = lerp(pTR.x, pBR.x, u) + 18 + fresnelDrift;
+      const syBot = syTop - 22;
+      const fGrad = ctx.createLinearGradient(sxTop, syTop, sxBot, syBot);
+      fGrad.addColorStop(0, toZeroAlpha(pal.glassStreak));
+      fGrad.addColorStop(0.5, pal.glassStreak);
+      fGrad.addColorStop(1, toZeroAlpha(pal.glassStreak));
+      ctx.strokeStyle = fGrad;
+      ctx.lineWidth = s === 1 ? 11 : 5.5;
+      ctx.beginPath();
+      ctx.moveTo(sxTop, syTop);
+      ctx.lineTo(sxBot, syBot);
+      ctx.stroke();
+    }
+    ctx.restore();
+
     // Hover/tap glow around mirror glass
     if (foldHover > 0.02 || foldFlash > 0.05) {
       ctx.save();
@@ -13988,6 +14807,14 @@ svg *:focus {
 
     ctx.strokeStyle = foldFlash > 0.1 ? pal.emeraldBright : pal.glassEdge;
     ctx.lineWidth = 2.0 + foldHover * 0.8;
+    ctx.stroke();
+
+    // Crisp 1.5px bright top-edge bevel highlight
+    ctx.strokeStyle = withAlpha('#FFFFFF', isDark ? 0.78 : 0.92);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(pTL.x + 1, pTL.y + 0.8);
+    ctx.lineTo(pTR.x - 1, pTR.y + 0.8);
     ctx.stroke();
 
     // Central luminous mirror seam line
@@ -14024,18 +14851,6 @@ svg *:focus {
       this._drawPointDot(hx, hy, pal.emeraldBright, 4.8, pal.emeraldGlow);
     }
 
-    // Distance readouts d = 1/√2 on both sides of the mirror (spaced cleanly clear of mirror glass)
-    ctx.save();
-    ctx.font = FONT_MONO;
-    ctx.fillStyle = pal.amberBright;
-    ctx.textBaseline = 'bottom';
-    const dLabelPad = compact ? 14 : 16;
-    ctx.textAlign = 'right';
-    ctx.fillText('d = 1/√2', cx - dLabelPad, midY - (compact ? 14 : 13));
-    ctx.textAlign = 'left';
-    ctx.fillText('d = 1/√2', cx + dLabelPad, midY - (compact ? 14 : 13));
-    ctx.restore();
-
     ctx.restore();
 
     // 8. Clean Pedagogical Pills (screen-space collision-free placement)
@@ -14057,10 +14872,32 @@ svg *:focus {
       alpha: enterAlpha
     });
 
+    // Clean glass d = 1/√2 pills placed cleanly below the normal rays, well separated from the glass sheet
+    const dPillText = geom.W <= 380 ? 'd=1/√2' : 'd = 1/√2';
+    const dPillY = midY + ry + (compact ? 16 : 18);
+    const dPillOffsetX = compact ? 14 : 16;
+    this._drawPill(dPillText, (leftX + cx) * 0.5 - dPillOffsetX, dPillY, {
+      font: FONT_MONO,
+      color: pal.amberBright,
+      border: pal.amber,
+      padX: compact ? 6 : 7,
+      padY: 2,
+      alpha: enterAlpha
+    });
+    this._drawPill(dPillText, (cx + rightX) * 0.5 + dPillOffsetX, dPillY, {
+      font: FONT_MONO,
+      color: pal.amberBright,
+      border: pal.amber,
+      padX: compact ? 6 : 7,
+      padY: 2,
+      alpha: enterAlpha
+    });
+
+    const rigidY = Math.max(dPillY + (compact ? 26 : 30), midY + glassHalfH + (compact ? 24 : 30));
     this._drawPill(
       'Rigid Mirror: r′ = r = ' + fmtNum(sol.r),
       cx,
-      midY + glassHalfH + (compact ? 18 : 22),
+      rigidY,
       {
         font: FONT_MATH,
         color: pal.emeraldBright,
@@ -14078,7 +14915,11 @@ svg *:focus {
     const ctx = this.ctx;
     const pal = PALETTES[this.theme];
 
-    this._drawCoordinatePlane(geom);
+    // Crisp mirror intercepts (2, 0) and (0, 2)
+    const pIntX = this._worldToScreen(2, 0, 0, geom);
+    const pIntY = this._worldToScreen(0, 2, 0, geom);
+
+    this._drawCoordinatePlane(geom, { avoidPts: [pIntX, pIntY] });
 
     // Mirror line x + y = 2
     const mPts = this._drawMirrorLine2D(sol.params.a, sol.params.b, sol.params.k, geom, {
@@ -14087,9 +14928,6 @@ svg *:focus {
       lineWidth: 3.0
     });
 
-    // Crisp mirror intercepts (2, 0) and (0, 2)
-    const pIntX = this._worldToScreen(2, 0, 0, geom);
-    const pIntY = this._worldToScreen(0, 2, 0, geom);
     this._drawPointDot(pIntX.x, pIntX.y, pal.amberBright, 4.6, pal.amberGlow);
     this._drawPointDot(pIntY.x, pIntY.y, pal.amberBright, 4.6, pal.amberGlow);
 
@@ -14131,13 +14969,18 @@ svg *:focus {
     drawRadar(bCircle, pal.cobaltBright, 0, this._flashStrength('beacon_circle', nowTs));
     drawRadar(bMirror, pal.amberBright, 0.35, this._flashStrength('beacon_mirror', nowTs));
 
-    this._drawPill('Circle: x² + y² − 2x = 0', pO1.x, pO1.y + geom.scale * 1.18, {
-      font: FONT_UI_SM,
-      color: pal.cobaltBright,
-      border: pal.cobalt,
-      glow: true
-    });
-    this._drawPill('Mirror: x + y = 2', pIntY.x + 12, pIntY.y - 20, {
+    this._drawPill(
+      'Circle: x² + y² − 2x = 0',
+      pO1.x,
+      pO1.y + geom.scale * sol.r + (geom.compact ? 16 : 22),
+      {
+        font: FONT_UI_SM,
+        color: pal.cobaltBright,
+        border: pal.cobalt,
+        glow: true
+      }
+    );
+    this._drawPill('Mirror: x + y = 2', pIntY.x + 12, pIntY.y - (geom.compact ? 16 : 20), {
       align: 'left',
       font: FONT_UI_SM,
       color: pal.amberBright,
@@ -14212,11 +15055,34 @@ svg *:focus {
       });
       this._drawPointDot(pEnd.x, pEnd.y, colBright, isFocused ? 5.0 : 3.8, isFocused ? glow : null);
 
-      // Diagnostic verdict pills
+      // Diagnostic verdict pills placed cleanly outside each circle's outer rim & vertically staggered
       if (isFocused || p > 0.65 || (!activeGhost && id === 'C')) {
-        const yOff = id === 'A' ? -24 : id === 'B' ? 28 : -24;
-        const xOff = id === 'A' ? -18 : id === 'B' ? 28 : 22;
-        this._drawPill(id + ': ' + cand.shortFlaw, pEnd.x + xOff, pEnd.y + yOff, {
+        const rimPx = geom.scale * curR;
+        let lblText;
+        let px;
+        let py;
+        let align = 'center';
+
+        if (id === 'A') {
+          lblText = geom.compact ? 'A: (1,2) ✗' : 'A: ' + cand.shortFlaw;
+          px = pEnd.x - (geom.compact ? 10 : 18);
+          py = pEnd.y - rimPx - 16;
+          align = 'right';
+        } else if (id === 'B') {
+          lblText = geom.compact ? 'B: r=2 ✗' : 'B: ' + cand.shortFlaw;
+          px = pEnd.x + geom.scale * 0.25;
+          py = pEnd.y + rimPx + 16;
+          align = 'center';
+        } else {
+          lblText = geom.compact ? 'C: (2,1) ✓' : 'C: ' + cand.shortFlaw;
+          // Clear B's outer rim as well on desktop; crisp right-rim offset on compact
+          px = pEnd.x + geom.scale * (geom.compact ? 1.18 : 2.08) + 12;
+          py = pEnd.y - geom.scale * (geom.compact ? 0.55 : 0.42);
+          align = 'left';
+        }
+
+        this._drawPill(lblText, px, py, {
+          align,
           font: FONT_UI_SM,
           color: colBright,
           border: col,
@@ -14240,13 +15106,18 @@ svg *:focus {
         alpha: gAlpha
       });
       this._drawPointDot(pD.x, pD.y, pal.coralBright, 4.8, pal.coralGlow);
-      this._drawPill('D: ' + candD.shortFlaw, pD.x, pD.y - 24, {
-        font: FONT_UI_SM,
-        color: pal.coralBright,
-        border: pal.coral,
-        glow: true,
-        alpha: gAlpha
-      });
+      this._drawPill(
+        geom.compact ? 'D: (−2,−1) ✗' : 'D: ' + candD.shortFlaw,
+        pD.x,
+        pD.y - geom.scale * candD.r - 16,
+        {
+          font: FONT_UI_SM,
+          color: pal.coralBright,
+          border: pal.coral,
+          glow: true,
+          alpha: gAlpha
+        }
+      );
     }
 
     // Right-angle marker for C when arrived
@@ -14258,6 +15129,7 @@ svg *:focus {
 
   /** Mode 5: 'complete_square' — Unit Circle Shifting Smoothly (0,0) → O₁(1,0) + Candidate Highlights */
   MirrorCanvas.prototype._renderCompleteSquare = function (geom, sol) {
+    const ctx = this.ctx;
     const pal = PALETTES[this.theme];
     const shiftT = clamp(this.progress > 0.01 ? easeInOutCubic(this.progress) : 1, 0, 1);
 
@@ -14284,10 +15156,22 @@ svg *:focus {
     const pCur = this._worldToScreen(curX, curY, 0, geom);
     this._drawPointDot(pCur.x, pCur.y, pal.cobaltBright, 5.4, pal.cobaltGlow);
 
-    // Horizontal shift arrow +1 along x-axis
+    // Horizontal shift arrow +1 along x-axis, with '+1 shift' pill cleanly below C₁'s lower rim
     if (shiftT > 0.08) {
       this._drawArrow(pOrigin.x + 6, pOrigin.y, pCur.x - 7, pCur.y, pal.amberBright, 2.6, null, pal.amberGlow);
-      this._drawPill('+1 shift', (pOrigin.x + pCur.x) * 0.5, pOrigin.y - 20, {
+      const midShiftX = (pOrigin.x + pCur.x) * 0.5;
+      const shiftPillY = pOrigin.y + geom.scale * sol.r + (geom.compact ? 15 : 20);
+      ctx.save();
+      ctx.strokeStyle = withAlpha(pal.amber, 0.48);
+      ctx.lineWidth = 1.0;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(midShiftX, pOrigin.y + 6);
+      ctx.lineTo(midShiftX, shiftPillY - 12);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+      this._drawPill('+1 shift', midShiftX, shiftPillY, {
         font: FONT_UI_SM,
         color: pal.amberBright,
         border: pal.amber,
@@ -14296,16 +15180,22 @@ svg *:focus {
       });
     }
 
-    // Radius vector r = 1
+    // Radius vector r = 1, with pill pushed cleanly outside the 45° rim
     const pRim = this._worldToScreen(curX + sol.r * 0.707, curY + sol.r * 0.707, 0, geom);
     this._drawArrow(pCur.x, pCur.y, pRim.x, pRim.y, pal.emeraldBright, 2.2, [4, 3]);
-    this._drawPill('r = ' + fmtNum(sol.r), (pCur.x + pRim.x) * 0.5 + 14, (pCur.y + pRim.y) * 0.5 - 12, {
-      font: FONT_MATH,
-      color: pal.emeraldBright,
-      border: pal.emerald,
-      padX: 7,
-      padY: 2
-    });
+    this._drawPill(
+      'r = ' + fmtNum(sol.r),
+      pRim.x + (geom.compact ? 12 : 16),
+      pRim.y - (geom.compact ? 10 : 12),
+      {
+        align: 'left',
+        font: FONT_MATH,
+        color: pal.emeraldBright,
+        border: pal.emerald,
+        padX: 7,
+        padY: 2
+      }
+    );
 
     // Live setVectorHighlight previews for candidate centers (1,0), (-1,0), (2,0)
     const candMap = [
@@ -14336,12 +15226,20 @@ svg *:focus {
       }
     }
 
-    this._drawPill('(x − 1)² + y² = 1²', pCur.x, pCur.y - geom.scale * 1.18, {
-      font: FONT_MATH,
-      color: pal.cobaltBright,
-      border: pal.cobalt,
-      glow: true
-    });
+    // Equation pill placed strictly right of the vertical y-axis so it never slices across the y-axis line
+    const eqLeftX = Math.max(pOrigin.x + 12, pCur.x - geom.scale * 0.34);
+    this._drawPill(
+      '(x − 1)² + y² = 1²',
+      eqLeftX,
+      pCur.y - geom.scale * sol.r - (geom.compact ? 16 : 22),
+      {
+        align: 'left',
+        font: FONT_MATH,
+        color: pal.cobaltBright,
+        border: pal.cobalt,
+        glow: true
+      }
+    );
   };
 
   /** Mode 6: 'mirror_normal' — Animated 3D-Styled Laser Ray from O₁(1,0) ⊥ Mirror → M(1.5,0.5) → O₂(2,1) */
@@ -14380,13 +15278,33 @@ svg *:focus {
     if (hop1 >= 0.92) {
       this._drawRightAngleMark(sol.foot, sol.origCenter, sol.params.a, sol.params.b, geom, pal.amberBright, 0.24);
       this._drawPointDot(pMid.x, pMid.y, pal.amberBright, 5.2, pal.amberGlow);
-      this._drawPill('M' + fmtCoord(sol.foot.x, sol.foot.y) + ' · 90°', pMid.x + 22, pMid.y + 22, {
-        font: FONT_MONO,
-        color: pal.amberBright,
-        border: pal.amber,
-        padX: 7,
-        padY: 2
-      });
+
+      // Place M(1.5, 0.5) · 90° cleanly outside BOTH circles along the lower-right mirror tangent + 1px leader line
+      const mPillX = pMid.x + geom.scale * 0.72;
+      const mPillY = pMid.y + geom.scale * 0.68;
+      const mBox = this._drawPill(
+        'M' + fmtCoord(sol.foot.x, sol.foot.y) + ' · 90°',
+        mPillX,
+        mPillY,
+        {
+          align: 'left',
+          font: FONT_MONO,
+          color: pal.amberBright,
+          border: pal.amber,
+          padX: 7,
+          padY: 2
+        }
+      );
+      if (mBox) {
+        ctx.save();
+        ctx.strokeStyle = withAlpha(pal.amber, 0.55);
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.moveTo(pMid.x + 5, pMid.y + 5);
+        ctx.lineTo(mBox.left + 2, mBox.top + mBox.height * 0.5);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     if (hop2 > 0.02) {
@@ -14417,21 +15335,50 @@ svg *:focus {
         alpha: c2Alpha
       });
       this._drawPointDot(pO2.x, pO2.y, pal.emeraldBright, 5.2, pal.emeraldGlow);
-      this._drawPill('O₂' + fmtCoord(sol.imageCenter.x, sol.imageCenter.y), pO2.x + 18, pO2.y - 22, {
-        font: FONT_MONO,
-        color: pal.emeraldBright,
-        border: pal.emerald,
-        glow: true,
-        alpha: c2Alpha
-      });
-      this._drawPill('+(0.5, 0.5)', (pMid.x + pO2.x) * 0.5 - 24, (pMid.y + pO2.y) * 0.5 - 16, {
-        font: FONT_MONO,
-        color: pal.emeraldBright,
-        border: pal.emerald,
-        padX: 6,
-        padY: 2,
-        alpha: c2Alpha
-      });
+
+      // Place O₂ cleanly outside C₂'s upper-right rim
+      this._drawPill(
+        'O₂' + fmtCoord(sol.imageCenter.x, sol.imageCenter.y),
+        pO2.x + geom.scale * 0.76,
+        pO2.y - geom.scale * 0.92,
+        {
+          align: 'left',
+          font: FONT_MONO,
+          color: pal.emeraldBright,
+          border: pal.emerald,
+          glow: true,
+          alpha: c2Alpha
+        }
+      );
+
+      // Place +(0.5, 0.5) cleanly outside both C₁ & C₂ rims in upper-left quadrant with crisp 1px leader line
+      const stepAnchorX = (pMid.x + pO2.x) * 0.5;
+      const stepAnchorY = (pMid.y + pO2.y) * 0.5;
+      const stepBox = this._drawPill(
+        '+(0.5, 0.5)',
+        pMid.x - geom.scale * 0.78,
+        pMid.y - geom.scale * 0.96,
+        {
+          align: 'right',
+          font: FONT_MONO,
+          color: pal.emeraldBright,
+          border: pal.emerald,
+          padX: 6,
+          padY: 2,
+          alpha: c2Alpha
+        }
+      );
+      if (stepBox) {
+        ctx.save();
+        ctx.globalAlpha *= c2Alpha;
+        ctx.strokeStyle = withAlpha(pal.emerald, 0.52);
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.moveTo(stepAnchorX - 4, stepAnchorY - 4);
+        ctx.lineTo(stepBox.left + stepBox.width - 2, stepBox.top + stepBox.height * 0.5);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     this._drawPointDot(pO1.x, pO1.y, pal.cobaltBright, 5.0, pal.cobaltGlow);
@@ -14456,7 +15403,7 @@ svg *:focus {
           alpha: f
         });
         this._drawPointDot(pt.x, pt.y, rc.col, 5.2, rc.glow);
-        this._drawPill(rc.lbl, pt.x, pt.y - 24, {
+        this._drawPill(rc.lbl, pt.x, pt.y - geom.scale * sol.r - 16, {
           font: FONT_MONO,
           color: rc.col,
           border: rc.col,
@@ -14718,20 +15665,25 @@ svg *:focus {
       );
     }
 
-    // Center label pills
-    this._drawPill('O₁' + fmtCoord(sol.origCenter.x, sol.origCenter.y), pO1.x - 16, pO1.y + 24, {
-      font: FONT_MONO,
-      color: pal.cobaltBright,
-      border: pal.cobalt,
-      padX: 7,
-      padY: 2
-    });
+    // Center label pills (offset clearly below x-axis ticks)
+    this._drawPill(
+      'O₁' + fmtCoord(sol.origCenter.x, sol.origCenter.y),
+      pO1.x - (compact ? 12 : 16),
+      pO1.y + (compact ? 26 : 30),
+      {
+        font: FONT_MONO,
+        color: pal.cobaltBright,
+        border: pal.cobalt,
+        padX: 7,
+        padY: 2
+      }
+    );
     this._drawPill(
       this.hideBreakReadout
         ? 'O₂ = (?, ?)'
         : 'O₂' + fmtCoord(sol.imageCenter.x, sol.imageCenter.y),
-      pO2.x + 18,
-      pO2.y - 22,
+      pO2.x + (compact ? 14 : 18),
+      pO2.y - (compact ? 20 : 22),
       {
         font: FONT_MONO,
         color: this.hideBreakReadout ? pal.amberBright : pal.emeraldBright,
@@ -14742,28 +15694,27 @@ svg *:focus {
       }
     );
 
-    // Zero-spoiler bottom telemetry rail
-    const isSameCenter =
-      Math.abs(sol.imageCenter.x - 2) < 1e-6 && Math.abs(sol.imageCenter.y - 1) < 1e-6;
-    const leftText = this.hideBreakReadout
-      ? compact
-        ? 'Image O₂ = (?, ?) · decide!'
-        : 'Image center O₂ = (?, ?) · make your call!'
-      : isSameCenter && Math.abs(sol.r - 1) > 0.08
-        ? 'Image O₂ = (2, 1) · r′ = ' + sol.imageRadius.toFixed(1) + ' (same center!)'
-        : 'Image O₂ = ' + fmtCoord(sol.imageCenter.x, sol.imageCenter.y) + ' · r′ = ' + sol.imageRadius.toFixed(1);
-    const rightText = this.hideBreakReadout
-      ? 'r = ' + sol.r.toFixed(1) + ' · k = ' + fmtNum(sol.params.k)
-      : compact
-        ? 'k = ' + fmtNum(sol.params.k)
+    // Zero-spoiler bottom telemetry rail (desktop only; mobile Twist card already displays live readout)
+    if (!compact) {
+      const isSameCenter =
+        Math.abs(sol.imageCenter.x - 2) < 1e-6 && Math.abs(sol.imageCenter.y - 1) < 1e-6;
+      const isTwist1 = isSameCenter && Math.abs(sol.r - 1) > 0.08;
+      const leftText = this.hideBreakReadout
+        ? 'Image center O₂ = (?, ?) · make your call!'
+        : isTwist1
+          ? 'Image O₂ = (2, 1) · r′ = ' + sol.imageRadius.toFixed(1) + ' (same center!)'
+          : 'Image O₂ = ' + fmtCoord(sol.imageCenter.x, sol.imageCenter.y) + ' · r′ = ' + sol.imageRadius.toFixed(1);
+      const rightText = this.hideBreakReadout
+        ? 'r = ' + sol.r.toFixed(1) + ' · k = ' + fmtNum(sol.params.k)
         : sol.eqString;
 
-    this._drawBottomTelemetryRail(
-      geom,
-      leftText,
-      rightText,
-      this.hideBreakReadout ? pal.amberBright : pal.emeraldBright
-    );
+      this._drawBottomTelemetryRail(
+        geom,
+        leftText,
+        rightText,
+        this.hideBreakReadout ? pal.amberBright : pal.emeraldBright
+      );
+    }
   };
 
   /** Mode 10: 'mirror_yx' — Twist 3 Diagonal Mirror y = x Reflecting O₁(1,0) → O₂(0,1) */
@@ -14814,23 +15765,28 @@ svg *:focus {
       this._drawHingeRings(sol.hinges, geom, false);
     }
 
-    const mLbl = this._worldToScreen(2.15, 2.15, 0, geom);
+    const mLbl = this._worldToScreen(compact ? 1.85 : 2.15, compact ? 1.85 : 2.15, 0, geom);
     this._drawPill('Mirror: y = x', mLbl.x, mLbl.y - 16, {
       font: FONT_MATH,
       color: pal.amberBright,
       border: pal.amber
     });
-    this._drawPill('O₁' + fmtCoord(sol.origCenter.x, sol.origCenter.y), pO1.x + 18, pO1.y + 24, {
-      font: FONT_MONO,
-      color: pal.cobaltBright,
-      border: pal.cobalt,
-      padX: 7,
-      padY: 2
-    });
+    this._drawPill(
+      'O₁' + fmtCoord(sol.origCenter.x, sol.origCenter.y),
+      pO1.x + (compact ? 16 : 20),
+      pO1.y + (compact ? 26 : 30),
+      {
+        font: FONT_MONO,
+        color: pal.cobaltBright,
+        border: pal.cobalt,
+        padX: 7,
+        padY: 2
+      }
+    );
     this._drawPill(
       this.hideBreakReadout ? 'O₂ = (?, ?)' : 'O₂' + fmtCoord(sol.imageCenter.x, sol.imageCenter.y),
-      pO2.x - 24,
-      pO2.y - 24,
+      pO2.x - (compact ? 20 : 26),
+      pO2.y - (compact ? 22 : 24),
       {
         font: FONT_MONO,
         color: this.hideBreakReadout ? pal.amberBright : pal.emeraldBright,
@@ -14841,18 +15797,20 @@ svg *:focus {
       }
     );
 
-    const leftText = this.hideBreakReadout
-      ? compact
-        ? 'Mirror y = x · O₂ = (?, ?)'
-        : 'Mirror y = x · Image center O₂ = (?, ?)'
-      : 'Mirror y = x · (x, y) ↦ (y, x) · O₂ = ' + fmtCoord(sol.imageCenter.x, sol.imageCenter.y);
-    const rightText = this.hideBreakReadout ? 'make your call!' : sol.eqString;
-    this._drawBottomTelemetryRail(
-      geom,
-      leftText,
-      rightText,
-      this.hideBreakReadout ? pal.amberBright : pal.emeraldBright
-    );
+    // Desktop-only bottom telemetry rail (mobile Twist card already displays live readout)
+    if (!compact) {
+      const leftText = this.hideBreakReadout
+        ? 'Mirror y = x · Image center O₂ = (?, ?)'
+        : 'Mirror y = x · (x, y) ↦ (y, x) · O₂ = ' + fmtCoord(sol.imageCenter.x, sol.imageCenter.y);
+      const rightText = this.hideBreakReadout ? 'make your call!' : sol.eqString;
+
+      this._drawBottomTelemetryRail(
+        geom,
+        leftText,
+        rightText,
+        this.hideBreakReadout ? pal.amberBright : pal.emeraldBright
+      );
+    }
   };
 
   /** Mode 11: 'constellation_bg' — Serene Dimmed Twin-Circle Geometric Aura for Path Map */
@@ -15004,6 +15962,7 @@ svg *:focus {
     ctx.restore();
 
     this._lastPlacedLabels = this._placedBoxes.slice();
+    this._lastPlacedMode = this.mode;
 
     // 4. Compute & emit 12 live clamped spatial anchors
     const anchors = this._computeAnchors(geom);
@@ -15096,7 +16055,6 @@ svg *:focus {
       stage: document.getElementById('cinema-stage'),
       canvas:
         document.getElementById('mirror-canvas') ||
-        document.getElementById('ring-canvas') ||
         document.querySelector('.cinema-canvas'),
       statusChip: document.getElementById('stage-status-chip'),
       statusText: document.getElementById('stage-status-text'),
@@ -15145,7 +16103,6 @@ svg *:focus {
       btnReplay: document.getElementById('btn-replay'),
       btnPlay: document.getElementById('btn-play'),
       orbTrack: document.getElementById('timeline-scrubber'),
-      orbFill: null,
       orbTime: document.getElementById('telemetry-readout'),
       potatoSpeech: document.getElementById('potato-speech'),
       cinemaCaption: document.getElementById('cinema-caption'),
@@ -15664,9 +16621,10 @@ svg *:focus {
       const caret = document.createElement('span');
       caret.className = 'stream-caret';
       caret.setAttribute('aria-hidden', 'true');
-      targetEl.appendChild(caret);
 
       let idx = 0;
+      let prevTrail = '';
+      let prevSpan = null;
       const handle = { timer: null, skipHandler: null, onCancel };
 
       function finishNow() {
@@ -15694,10 +16652,26 @@ svg *:focus {
           return;
         }
         const word = tokens[idx++];
+        const m = word.match(/^(\S+)(\s*)$/);
+        const core = m ? m[1] : word;
+        const trail = m ? m[2] : '';
+
+        if (prevSpan) {
+          prevSpan.style.whiteSpace = '';
+        }
+        if (prevTrail) {
+          targetEl.appendChild(document.createTextNode(prevTrail));
+        }
+
         const span = document.createElement('span');
         span.className = 'stream-word';
-        span.textContent = word;
-        targetEl.insertBefore(span, caret);
+        span.style.whiteSpace = 'nowrap';
+        span.appendChild(document.createTextNode(core));
+        span.appendChild(caret);
+        targetEl.appendChild(span);
+
+        prevSpan = span;
+        prevTrail = trail;
         if (cfg.onWord) cfg.onWord(idx, tokens.length);
         const delay = wordCadenceDelay(word, baseMs);
         handle.timer = setTimeout(step, delay);
@@ -15738,12 +16712,23 @@ svg *:focus {
             if (!part.trim()) {
               frag.appendChild(document.createTextNode(part));
             } else {
+              const m = part.match(/^(\S+)(\s*)$/);
+              const core = m ? m[1] : part;
+              const trail = m ? m[2] : '';
               const s = document.createElement('span');
               s.className = 'stream-word';
               s.style.display = 'none';
-              s.textContent = part;
+              s.textContent = core;
               frag.appendChild(s);
-              revealUnits.push({ el: s, text: part });
+              let trailEl = null;
+              if (trail) {
+                trailEl = document.createElement('span');
+                trailEl.className = 'stream-word-wrap';
+                trailEl.style.display = 'none';
+                trailEl.textContent = trail;
+                frag.appendChild(trailEl);
+              }
+              revealUnits.push({ el: s, trailEl, text: part });
             }
           });
           if (node.parentNode) node.parentNode.replaceChild(frag, node);
@@ -15753,7 +16738,7 @@ svg *:focus {
           if (node.matches && node.matches(ATOMIC_SELECTOR)) {
             node.dataset.prevDisplay = node.style.display || '';
             node.style.display = 'none';
-            revealUnits.push({ el: node, text: node.textContent || '', isBlock: true });
+            revealUnits.push({ el: node, trailEl: null, text: node.textContent || '', isBlock: true });
             return;
           }
           const children = Array.from(node.childNodes);
@@ -15774,6 +16759,7 @@ svg *:focus {
       caret.setAttribute('aria-hidden', 'true');
 
       let idx = 0;
+      let prevUnit = null;
       const handle = { timer: null, skipHandler: null, onCancel };
 
       function finishNow() {
@@ -15782,9 +16768,15 @@ svg *:focus {
           targetEl.removeEventListener('click', handle.skipHandler);
         }
         if (caret.parentNode) caret.parentNode.removeChild(caret);
+        if (prevUnit) {
+          if (!prevUnit.isBlock) prevUnit.el.style.whiteSpace = '';
+          if (prevUnit.trailEl) prevUnit.trailEl.style.display = '';
+        }
         for (let i = idx; i < revealUnits.length; i++) {
           const u = revealUnits[i];
           u.el.style.display = u.el.dataset.prevDisplay || '';
+          if (!u.isBlock) u.el.style.whiteSpace = '';
+          if (u.trailEl) u.trailEl.style.display = '';
         }
         targetEl.classList.remove('is-streaming');
         activeStreams.delete(targetEl);
@@ -15807,11 +16799,19 @@ svg *:focus {
           finishNow();
           return;
         }
+        if (prevUnit) {
+          if (!prevUnit.isBlock) prevUnit.el.style.whiteSpace = '';
+          if (prevUnit.trailEl) prevUnit.trailEl.style.display = '';
+        }
         const unit = revealUnits[idx++];
         unit.el.style.display = unit.el.dataset.prevDisplay || '';
-        if (!unit.isBlock && unit.el.parentNode) {
-          unit.el.parentNode.insertBefore(caret, unit.el.nextSibling);
+        if (!unit.isBlock) {
+          unit.el.style.whiteSpace = 'nowrap';
+          unit.el.appendChild(caret);
+        } else if (caret.parentNode) {
+          caret.parentNode.removeChild(caret);
         }
+        prevUnit = unit;
         const delay = unit.isBlock ? baseMs + 90 : wordCadenceDelay(unit.text, baseMs);
         handle.timer = setTimeout(step, delay);
       }
@@ -15948,25 +16948,77 @@ svg *:focus {
       };
     }
 
-    function computeSafeZone() {
+    function getLiveChromeMetrics() {
       const vw = window.innerWidth || 1280;
-      const isMobile = vw <= 640;
-      const hasTwistBar = Boolean(
-        el.sceneOverlay && el.sceneOverlay.querySelector('.scene-twist-bar')
-      );
-      if (isMobile) {
-        return {
-          top: hasTwistBar ? 114 : 74,
-          bottom: 122,
-          left: 20,
-          right: 20
-        };
+      const vh = window.innerHeight || 800;
+      const isMobile = vw <= 768;
+
+      const whisperRect =
+        el.whisperBar && typeof el.whisperBar.getBoundingClientRect === 'function'
+          ? el.whisperBar.getBoundingClientRect()
+          : null;
+      const whisperH =
+        whisperRect && whisperRect.height > 10
+          ? Math.ceil(whisperRect.bottom > 0 ? whisperRect.bottom : whisperRect.height)
+          : isMobile
+          ? 48
+          : 56;
+
+      const captionRect =
+        el.captionBar && typeof el.captionBar.getBoundingClientRect === 'function'
+          ? el.captionBar.getBoundingClientRect()
+          : null;
+      const captionH =
+        captionRect && captionRect.height > 10
+          ? Math.ceil(captionRect.height)
+          : vw <= 720
+          ? 122
+          : 88;
+
+      if (el.app) {
+        el.app.style.setProperty('--caption-h-mobile', captionH + 'px');
       }
+
+      const twistBarEl =
+        el.sceneOverlay && el.sceneOverlay.querySelector('.scene-twist-bar');
+      const hasTwistBar = Boolean(twistBarEl);
+      const twistRect =
+        twistBarEl && typeof twistBarEl.getBoundingClientRect === 'function'
+          ? twistBarEl.getBoundingClientRect()
+          : null;
+      const twistBottom =
+        twistRect && twistRect.height > 10
+          ? Math.ceil(twistRect.bottom)
+          : hasTwistBar
+          ? whisperH + (isMobile ? 48 : 54)
+          : 0;
+
+      const topClear = Math.max(
+        whisperH + (isMobile ? 8 : 16),
+        twistBottom > 0 ? twistBottom + (isMobile ? 8 : 12) : 0
+      );
+      const bottomClear = captionH + (isMobile ? 10 : 14);
+
       return {
-        top: hasTwistBar ? 124 : 88,
-        bottom: 112,
-        left: 44,
-        right: 44
+        vw,
+        vh,
+        isMobile,
+        whisperH,
+        captionH,
+        hasTwistBar,
+        twistBottom,
+        topClear,
+        bottomClear
+      };
+    }
+
+    function computeSafeZone() {
+      const m = getLiveChromeMetrics();
+      return {
+        top: m.topClear,
+        bottom: m.bottomClear,
+        left: m.isMobile ? 16 : 44,
+        right: m.isMobile ? 16 : 44
       };
     }
 
@@ -16264,23 +17316,242 @@ svg *:focus {
       }
     }
 
+    function clearMobilePinOverrides(pin) {
+      if (!pin || !pin.el) return;
+      pin.el.style.width = '';
+      pin.el.style.maxWidth = '';
+      const inner = pin.el.querySelector('.scene-path-pill, .scene-beacon');
+      if (inner) {
+        inner.style.width = '';
+        inner.style.maxWidth = '';
+      }
+    }
+
+    function applyPinBox(pin, box, align) {
+      pin.el.dataset.align = align;
+      const pos = anchorFromBox(box, align);
+      pin.el.style.setProperty('--px', Math.round(pos.px) + 'px');
+      pin.el.style.setProperty('--py', Math.round(pos.py) + 'px');
+    }
+
     function positionAllPins() {
       const pins = state.activePins.filter(
         (p) => p && p.el && p.el.isConnected && !p.el.classList.contains('is-hidden')
       );
       if (pins.length === 0) return;
 
-      const vw = window.innerWidth || 1280;
-      const vh = window.innerHeight || 800;
-      const isMobile = vw <= 640;
-      const hasTwistBar = Boolean(el.sceneOverlay.querySelector('.scene-twist-bar'));
+      const metrics = getLiveChromeMetrics();
+      const vw = metrics.vw;
+      const vh = metrics.vh;
+      const isMobile = metrics.isMobile;
+      const hasTwistBar = metrics.hasTwistBar;
 
       const padX = isMobile ? 10 : 16;
       const minX = padX;
       const maxX = vw - padX;
-      const minY = hasTwistBar ? (isMobile ? 114 : 122) : isMobile ? 64 : 76;
-      // Reserve extra bottom clearance on Stage 6 so Twist cards never overlap the live bottom rail
-      const maxY = vh - (hasTwistBar ? (isMobile ? 166 : 148) : isMobile ? 114 : 88);
+      const usableW = Math.max(200, maxX - minX);
+      const minY = metrics.topClear;
+      const safeBottom = vh - metrics.captionH - (isMobile ? 8 : 12);
+      // Reserve extra bottom clearance on desktop Stage 6 above the live bottom rail
+      const maxY = hasTwistBar && !isMobile ? Math.min(safeBottom, vh - metrics.captionH - 46) : safeBottom;
+
+      // ---------------------------------------------------------------------
+      // MOBILE SPLIT-STAGE DOCKING (<= 768px):
+      // Upper spotlight holds 100% of canvas geometry; lower dock holds cards/grids
+      // cleanly below card_below and >= 8px above .caption-bar with ZERO overlap.
+      // ---------------------------------------------------------------------
+      if (isMobile) {
+        const cardBelowAnchor =
+          (state.anchors && state.anchors.card_below) ||
+          (typeof mirrorCanvas.getAnchorScreenPos === 'function' &&
+            mirrorCanvas.getAnchorScreenPos('card_below')) ||
+          null;
+        const fallbackSpot = Math.max(minY + 130, Math.round(vh * 0.44));
+        const spotFloor =
+          cardBelowAnchor && Number.isFinite(cardBelowAnchor.y)
+            ? Math.max(minY + 100, cardBelowAnchor.y + 4)
+            : fallbackSpot;
+
+        // M1: Fixed-center full cards (Stage 5 Tap-to-Expand & Mastery Card)
+        if (pins.length === 1 && pins[0].fixedCenter) {
+          const pin = pins[0];
+          clearMobilePinOverrides(pin);
+          const w = Math.min(usableW, pin.el.offsetWidth || 280);
+          const h = pin.el.offsetHeight || 160;
+          const x = clamp((vw - w) / 2, minX, Math.max(minX, maxX - w));
+          const y = clamp(
+            minY + Math.max(0, (safeBottom - minY - h) / 2),
+            minY,
+            Math.max(minY, safeBottom - h)
+          );
+          applyPinBox(pin, { x, y, w, h }, 'center');
+          return;
+        }
+
+        // M2: Stage 2 (path_race) — Clean 2-column × 2-row grid in lower half
+        if (pins.length >= 2 && pins.every((p) => p.group === 'path-race')) {
+          const colGap = 8;
+          const rowGap = 8;
+          const colW = Math.floor((usableW - colGap) / 2);
+          for (let i = 0; i < pins.length; i++) {
+            pins[i].el.style.width = colW + 'px';
+            pins[i].el.style.maxWidth = colW + 'px';
+            const pill = pins[i].el.querySelector('.scene-path-pill');
+            if (pill) {
+              pill.style.width = '100%';
+              pill.style.maxWidth = '100%';
+            }
+          }
+          const heights = pins.map((p) => p.el.offsetHeight || 54);
+          const numRows = Math.ceil(pins.length / 2);
+          const rowHeights = [];
+          for (let r = 0; r < numRows; r++) {
+            const hA = heights[r * 2] || 0;
+            const hB = heights[r * 2 + 1] || 0;
+            rowHeights.push(Math.max(hA, hB));
+          }
+          const totalH =
+            rowHeights.reduce((sum, rh) => sum + rh, 0) + rowGap * Math.max(0, numRows - 1);
+          const maxTop = Math.max(minY, safeBottom - totalH);
+          const startY = clamp(spotFloor, Math.min(spotFloor, maxTop), maxTop);
+
+          let rowY = startY;
+          for (let r = 0; r < numRows; r++) {
+            const rh = rowHeights[r];
+            for (let c = 0; c < 2; c++) {
+              const idx = r * 2 + c;
+              if (idx >= pins.length) break;
+              const h = heights[idx];
+              const isLoneLast = r === numRows - 1 && pins.length % 2 === 1 && c === 0;
+              const x = isLoneLast ? (vw - colW) / 2 : minX + c * (colW + colGap);
+              const y = rowY + (rh - h) / 2;
+              applyPinBox(pins[idx], { x, y, w: colW, h }, 'center');
+            }
+            rowY += rh + rowGap;
+          }
+          return;
+        }
+
+        // M3: Stage 1B (clue_beacons) — 2 beacons on row 1, 1 centered on row 2 (+ CTA row 3)
+        if (pins.some((p) => p.group === 'beacon')) {
+          const beaconPins = pins.filter((p) => p.group === 'beacon');
+          const ctaPins = pins.filter((p) => p.group !== 'beacon');
+          const colGap = 8;
+          const rowGap = 8;
+          const colW = Math.floor((usableW - colGap) / 2);
+
+          // Style first 2 beacons into equal 2-column row; remaining beacon(s) centered
+          beaconPins.forEach((bp, idx) => {
+            const btn = bp.el.querySelector('.scene-beacon');
+            if (idx < 2 && beaconPins.length >= 2) {
+              bp.el.style.width = colW + 'px';
+              bp.el.style.maxWidth = colW + 'px';
+              if (btn) {
+                btn.style.width = '100%';
+                btn.style.maxWidth = '100%';
+              }
+            } else {
+              bp.el.style.width = '';
+              bp.el.style.maxWidth = usableW + 'px';
+              if (btn) {
+                btn.style.width = '';
+                btn.style.maxWidth = usableW + 'px';
+              }
+            }
+          });
+          ctaPins.forEach((cp) => clearMobilePinOverrides(cp));
+
+          const rows = [];
+          if (beaconPins.length >= 2) {
+            const h0 = beaconPins[0].el.offsetHeight || 46;
+            const h1 = beaconPins[1].el.offsetHeight || 46;
+            rows.push({
+              kind: 'pair',
+              pins: [beaconPins[0], beaconPins[1]],
+              heights: [h0, h1],
+              rowH: Math.max(h0, h1)
+            });
+            for (let i = 2; i < beaconPins.length; i++) {
+              const p = beaconPins[i];
+              const w = Math.min(usableW, p.el.offsetWidth || colW);
+              const h = p.el.offsetHeight || 46;
+              rows.push({ kind: 'single', pin: p, w, h, rowH: h });
+            }
+          } else {
+            beaconPins.forEach((p) => {
+              const w = Math.min(usableW, p.el.offsetWidth || colW);
+              const h = p.el.offsetHeight || 46;
+              rows.push({ kind: 'single', pin: p, w, h, rowH: h });
+            });
+          }
+          ctaPins.forEach((p) => {
+            const w = Math.min(usableW, p.el.offsetWidth || 240);
+            const h = p.el.offsetHeight || 46;
+            rows.push({ kind: 'single', pin: p, w, h, rowH: h });
+          });
+
+          const totalH =
+            rows.reduce((sum, r) => sum + r.rowH, 0) + rowGap * Math.max(0, rows.length - 1);
+          const maxTop = Math.max(minY, safeBottom - totalH);
+          const startY = clamp(spotFloor, Math.min(spotFloor, maxTop), maxTop);
+
+          let cursorY = startY;
+          rows.forEach((row) => {
+            if (row.kind === 'pair') {
+              for (let c = 0; c < 2; c++) {
+                const x = minX + c * (colW + colGap);
+                const h = row.heights[c];
+                const y = cursorY + (row.rowH - h) / 2;
+                applyPinBox(row.pins[c], { x, y, w: colW, h }, 'center');
+              }
+            } else {
+              const x = clamp((vw - row.w) / 2, minX, Math.max(minX, maxX - row.w));
+              applyPinBox(row.pin, { x, y: cursorY, w: row.w, h: row.h }, 'center');
+            }
+            cursorY += row.rowH + rowGap;
+          });
+          return;
+        }
+
+        // M4: Single-card interactive pins (Stages 1, 2 traps, 3, 4, 6)
+        if (pins.length === 1) {
+          const pin = pins[0];
+          clearMobilePinOverrides(pin);
+          const w = Math.min(usableW, pin.el.offsetWidth || 280);
+          const h = pin.el.offsetHeight || 120;
+          const x = clamp((vw - w) / 2, minX, Math.max(minX, maxX - w));
+          const maxTop = Math.max(minY, safeBottom - h);
+          const y = clamp(spotFloor, Math.min(spotFloor, maxTop), maxTop);
+          applyPinBox(pin, { x, y, w, h }, 'center');
+          return;
+        }
+
+        // M5: Any other multi-pin group on mobile — clean vertical stack in lower half
+        pins.forEach((p) => clearMobilePinOverrides(p));
+        const stackGap = 8;
+        const dims = pins.map((p) => ({
+          pin: p,
+          w: Math.min(usableW, p.el.offsetWidth || 240),
+          h: p.el.offsetHeight || 54
+        }));
+        const totalH =
+          dims.reduce((sum, d) => sum + d.h, 0) + stackGap * Math.max(0, dims.length - 1);
+        const maxTop = Math.max(minY, safeBottom - totalH);
+        let cursorY = clamp(spotFloor, Math.min(spotFloor, maxTop), maxTop);
+        dims.forEach((d) => {
+          const x = clamp((vw - d.w) / 2, minX, Math.max(minX, maxX - d.w));
+          applyPinBox(d.pin, { x, y: cursorY, w: d.w, h: d.h }, 'center');
+          cursorY += d.h + stackGap;
+        });
+        return;
+      }
+
+      // ---------------------------------------------------------------------
+      // DESKTOP LAYOUT (> 768px):
+      // Clear any mobile width overrides; dock Stage 6 Twist card cleanly in
+      // left open arena; keep anchor-tethered pins + 2D AABB anti-collision.
+      // ---------------------------------------------------------------------
+      pins.forEach((p) => clearMobilePinOverrides(p));
 
       const items = [];
       for (let i = 0; i < pins.length; i++) {
@@ -16295,6 +17566,17 @@ svg *:focus {
           box = {
             x: (vw - w) / 2,
             y: minY + Math.max(0, (maxY - minY - h) / 2),
+            w,
+            h
+          };
+        } else if (pin.group === 'twist') {
+          // Stage 6 Desktop: dock cleanly in left open arena so C₁, C₂, O₁, O₂ & ↔ Drag Mirror k stay 100% clear!
+          align = 'center';
+          const leftTargetX = Math.round(clamp(vw * 0.03, minX, Math.max(minX, vw * 0.36 - w)));
+          const centerY = minY + Math.max(0, (maxY - minY - h) / 2);
+          box = {
+            x: leftTargetX,
+            y: centerY,
             w,
             h
           };
@@ -16327,7 +17609,7 @@ svg *:focus {
           box = boxFromAnchor(ax, ay, w, h, align);
         }
 
-        if (pin.offsetY) {
+        if (pin.offsetY && pin.group !== 'twist') {
           box.y += pin.offsetY;
         }
 
@@ -16339,7 +17621,7 @@ svg *:focus {
 
       // Pairwise 2D AABB box-separation pass when 2+ pins are visible
       if (items.length > 1) {
-        const sepGap = isMobile ? 10 : 14;
+        const sepGap = 14;
         for (let iter = 0; iter < 18; iter++) {
           let moved = false;
           for (let i = 0; i < items.length; i++) {
@@ -16356,7 +17638,7 @@ svg *:focus {
 
               if (overlapX > 0 && overlapY > 0) {
                 moved = true;
-                const preferVertical = isMobile ? overlapY < overlapX * 2.2 : overlapY <= overlapX;
+                const preferVertical = overlapY <= overlapX;
                 if (preferVertical) {
                   const ca = a.box.y + a.box.h / 2;
                   const cb = b.box.y + b.box.h / 2;
@@ -16420,10 +17702,7 @@ svg *:focus {
       // Apply exact back-projected GPU coordinates matching each pin's data-align
       for (let i = 0; i < items.length; i++) {
         const it = items[i];
-        it.pin.el.dataset.align = it.align;
-        const pos = anchorFromBox(it.box, it.align);
-        it.pin.el.style.setProperty('--px', Math.round(pos.px) + 'px');
-        it.pin.el.style.setProperty('--py', Math.round(pos.py) + 'px');
+        applyPinBox(it.pin, it.box, it.align);
       }
     }
 
@@ -16470,6 +17749,7 @@ svg *:focus {
       pinEl.classList.add('scene-pin');
       pinEl.dataset.align = align;
       if (cfg.tone) pinEl.dataset.tone = cfg.tone;
+      if (cfg.group) pinEl.dataset.pinGroup = cfg.group;
       el.sceneOverlay.appendChild(pinEl);
       const record = {
         el: pinEl,
@@ -16478,7 +17758,8 @@ svg *:focus {
         align,
         defaultAlign: align,
         offsetY: Number.isFinite(cfg.offsetY) ? cfg.offsetY : 0,
-        fixedCenter: Boolean(cfg.fixedCenter)
+        fixedCenter: Boolean(cfg.fixedCenter),
+        group: cfg.group || null
       };
       state.activePins.push(record);
       return record;
@@ -16487,6 +17768,7 @@ svg *:focus {
     function revealRegisteredPins() {
       state.pinsRevealed = true;
       positionAllPins();
+      const anyModalOrPopoverOpen = Boolean(state.activeOverlay);
       const shouldDim = state.activeOverlay === 'ask' || state.activeOverlay === 'map';
       requestAnimationFrame(() => {
         for (let i = 0; i < state.activePins.length; i++) {
@@ -16494,7 +17776,7 @@ svg *:focus {
           if (!p.classList.contains('is-hidden')) {
             p.classList.add('is-visible');
             p.classList.toggle('is-dimmed', shouldDim);
-            p.style.pointerEvents = shouldDim ? 'none' : '';
+            p.style.pointerEvents = anyModalOrPopoverOpen ? 'none' : '';
             const streamTargets = p.querySelectorAll('[data-stream-prompt]');
             streamTargets.forEach((t) => {
               const txt = t.dataset.streamPrompt;
@@ -16531,6 +17813,7 @@ svg *:focus {
 
     function syncPinDimming() {
       const curNode = NODES[state.currentNodeId];
+      const anyModalOrPopoverOpen = Boolean(state.activeOverlay);
       const isDetourInAsk =
         state.activeOverlay === 'ask' && Boolean(curNode && !curNode.inScene);
       const shouldDim = state.activeOverlay === 'ask' || state.activeOverlay === 'map';
@@ -16538,14 +17821,15 @@ svg *:focus {
         state.activeOverlay === 'ask' && (window.innerWidth || 1280) <= 768;
 
       if (el.sceneOverlay) {
+        el.sceneOverlay.classList.toggle('is-obscured', anyModalOrPopoverOpen);
         el.sceneOverlay.style.opacity = isDetourInAsk ? '0' : '';
-        el.sceneOverlay.style.pointerEvents = isDetourInAsk ? 'none' : '';
+        el.sceneOverlay.style.pointerEvents = anyModalOrPopoverOpen ? 'none' : '';
       }
 
       for (let i = 0; i < state.activePins.length; i++) {
         const p = state.activePins[i].el;
         p.classList.toggle('is-dimmed', shouldDim);
-        p.style.pointerEvents = shouldDim ? 'none' : '';
+        p.style.pointerEvents = anyModalOrPopoverOpen ? 'none' : '';
         p.style.visibility = hideOnMobileAsk || isDetourInAsk ? 'hidden' : '';
       }
     }
@@ -16925,7 +18209,8 @@ svg *:focus {
         registerPin(pinEl, {
           anchor: b.anchor,
           align: b.align || (idx === 0 ? 'left' : 'right'),
-          tone: idx === 0 ? 'a' : 'b'
+          tone: idx === 0 ? 'a' : 'b',
+          group: 'beacon'
         });
       });
 
@@ -16956,7 +18241,8 @@ svg *:focus {
         registerPin(ctaPinEl, {
           anchor: spec.completeAnchor || 'card_below',
           align: spec.completeAlign || 'below',
-          tone: 'ok'
+          tone: 'ok',
+          group: 'beacon-cta'
         });
       }
     }
@@ -17018,7 +18304,8 @@ svg *:focus {
         registerPin(pinEl, {
           anchor: p.anchor,
           align: p.align || 'above',
-          tone: p.tone === 'primary' ? 'ok' : 'trap'
+          tone: p.tone === 'primary' ? 'ok' : 'trap',
+          group: 'path-race'
         });
       });
     }
@@ -17480,10 +18767,10 @@ svg *:focus {
           row.className = 'fusion-eq-row fusion-eq-row--eq1 is-fusing';
           row.innerHTML =
             '<span class="fusion-eq-tag">O₂(2, 1) · r=1</span>' +
-            '<button type="button" class="tap-cancel-token tap-cancel-token--dtheta" data-fusion-advance="1" title="Tap to expand (x − 2)²">(x − 2)²</button>' +
+            '<button type="button" class="tap-cancel-token tap-cancel-token--dtheta eq-chunk" data-fusion-advance="1" title="Tap to expand (x − 2)²">(x − 2)²</button>' +
             '<span class="math">+</span>' +
-            '<button type="button" class="tap-cancel-token tap-cancel-token--dtheta" data-fusion-advance="1" title="Tap to expand (y − 1)²">(y − 1)²</button>' +
-            '<span class="math">= <span class="m-hl-b">1²</span></span>';
+            '<button type="button" class="tap-cancel-token tap-cancel-token--dtheta eq-chunk" data-fusion-advance="1" title="Tap to expand (y − 1)²">(y − 1)²</button>' +
+            '<span class="math eq-chunk">= <span class="m-hl-b">1²</span></span>';
           stack.appendChild(row);
           stage.appendChild(stack);
 
@@ -17517,10 +18804,13 @@ svg *:focus {
           row.className = 'fusion-eq-row fusion-eq-row--eq2 is-fusing';
           row.innerHTML =
             '<span class="fusion-eq-tag">Expanded</span>' +
-            '<span class="math">(<span class="m-hl-a">x² − 4x + 4</span>) + (<span class="m-hl-b">y² − 2y</span></span>' +
+            '<span class="math eq-chunk">(<span class="m-hl-a">x² − 4x + 4</span>)</span>' +
+            '<span class="math">+</span>' +
+            '<span class="eq-chunk"><span class="math">(<span class="m-hl-b">y² − 2y</span> </span>' +
             '<button type="button" class="tap-cancel-token tap-cancel-token--area" data-fusion-advance="1" title="Tap to cancel +1 on both sides">+ 1</button>' +
-            '<span class="math">) =</span>' +
-            '<button type="button" class="tap-cancel-token tap-cancel-token--area" data-fusion-advance="1" title="Tap to cancel +1 on both sides">1</button>';
+            '<span class="math">)</span></span>' +
+            '<span class="eq-chunk"><span class="math">= </span>' +
+            '<button type="button" class="tap-cancel-token tap-cancel-token--area" data-fusion-advance="1" title="Tap to cancel +1 on both sides">1</button></span>';
           stack.appendChild(row);
           stage.appendChild(stack);
 
@@ -17749,6 +19039,15 @@ svg *:focus {
 
       let twistPinEl = null;
 
+      function getShortTwistLabel(tw, idx) {
+        if (tw && tw.shortTabLabel) return tw.shortTabLabel;
+        const vtList = Array.isArray(GRAPH.VICTORY_TWISTS) ? GRAPH.VICTORY_TWISTS : [];
+        const vt = vtList.find((v) => v && tw && v.id === tw.id) || vtList[idx];
+        if (vt && vt.shortTabLabel) return vt.shortTabLabel;
+        const fallbacks = ['1 · 2r', '2 · x+y=4', '3 · y=x'];
+        return fallbacks[idx] || (tw && tw.tabLabel) || 'Twist ' + (idx + 1);
+      }
+
       function renderTwistTabs() {
         bar.innerHTML = '';
         twists.forEach((tw, idx) => {
@@ -17759,7 +19058,15 @@ svg *:focus {
           if (idx === state.twistIndex) tab.classList.add('is-active');
           if (state.twistsDone.has(tw.id)) tab.classList.add('is-done');
           tab.setAttribute('aria-selected', idx === state.twistIndex ? 'true' : 'false');
-          tab.textContent = (state.twistsDone.has(tw.id) ? '✓ ' : '') + tw.tabLabel;
+          const prefix = state.twistsDone.has(tw.id) ? '✓ ' : '';
+          const longLbl = prefix + (tw.tabLabel || 'Twist ' + (idx + 1));
+          const shortLbl = prefix + getShortTwistLabel(tw, idx);
+          tab.innerHTML =
+            '<span class="twist-tab-long">' +
+            escHtml(longLbl) +
+            '</span><span class="twist-tab-short">' +
+            escHtml(shortLbl) +
+            '</span>';
           tab.addEventListener('click', () => {
             if (state.twistIndex === idx) return;
             SoundEngine.tick();
@@ -17816,17 +19123,17 @@ svg *:focus {
 
           const readout = document.createElement('div');
           readout.className = 'radius-readout';
-          readout.id = 'twist-k-readout';
+          readout.dataset.twistKReadout = '1';
           readout.textContent = formatMirrorKReadout(sol);
           card.appendChild(readout);
 
           const lockPill = document.createElement('div');
           lockPill.className = 'rim-speed-pill';
-          lockPill.id = 'twist-radius-lock-pill';
+          lockPill.dataset.twistRadiusLockPill = '1';
           lockPill.innerHTML =
             '<span class="rim-speed-dot" aria-hidden="true"></span>' +
             '<span class="rim-speed-label">Image radius r′ = r =</span>' +
-            '<span class="rim-speed-val" id="twist-radius-lock-val">' +
+            '<span class="rim-speed-val" data-twist-radius-lock-val="1">' +
             fmtCoord(sol.ir) +
             '</span>' +
             '<span class="rim-speed-badge">Locked!</span>';
@@ -18019,9 +19326,9 @@ svg *:focus {
 
         registerPin(twistPinEl, {
           anchor: tw.anchor || 'card_below',
-          align: tw.align || 'above',
-          offsetY: -22,
-          tone: isTwist2 ? 'a' : isTwist3 ? 'b' : 'ok'
+          align: 'center',
+          tone: isTwist2 ? 'a' : isTwist3 ? 'b' : 'ok',
+          group: 'twist'
         });
       }
 
@@ -18108,15 +19415,15 @@ svg *:focus {
     }
 
     function syncLiveMirrorKReadout(tel) {
-      if (!tel) return;
+      if (!tel || !el.sceneOverlay) return;
       const params = tel.params || tel;
       const sol = solveMirror(params);
 
-      const readout = document.getElementById('twist-k-readout');
+      const readout = el.sceneOverlay.querySelector('[data-twist-k-readout]');
       if (readout) {
         readout.textContent = formatMirrorKReadout(sol);
       }
-      const rVal = document.getElementById('twist-radius-lock-val');
+      const rVal = el.sceneOverlay.querySelector('[data-twist-radius-lock-val]');
       if (rVal) {
         rVal.textContent = fmtCoord(sol.ir);
       }
@@ -18141,11 +19448,20 @@ svg *:focus {
       const tabs = el.sceneOverlay.querySelectorAll('.twist-tab');
       if (tabs[1]) {
         tabs[1].classList.add('is-done');
-        if (!tabs[1].textContent.startsWith('✓ ')) {
+        const longSpan = tabs[1].querySelector('.twist-tab-long');
+        const shortSpan = tabs[1].querySelector('.twist-tab-short');
+        if (longSpan || shortSpan) {
+          if (longSpan && !longSpan.textContent.startsWith('✓ ')) {
+            longSpan.textContent = '✓ ' + longSpan.textContent;
+          }
+          if (shortSpan && !shortSpan.textContent.startsWith('✓ ')) {
+            shortSpan.textContent = '✓ ' + shortSpan.textContent;
+          }
+        } else if (!tabs[1].textContent.startsWith('✓ ')) {
           tabs[1].textContent = '✓ ' + tabs[1].textContent;
         }
       }
-      const lockPill = document.getElementById('twist-radius-lock-pill');
+      const lockPill = el.sceneOverlay.querySelector('[data-twist-radius-lock-pill]');
       if (lockPill && pulseLock) {
         lockPill.classList.remove('is-locked');
         void lockPill.offsetWidth;
@@ -18605,10 +19921,14 @@ svg *:focus {
 
       const returnNode =
         NODES[state.activeSceneNodeId] || NODES[node.returnTarget] || NODES.stage_1;
-      el.btnAskBack.textContent =
+      const backSuffix =
         !returnNode || node.id === returnNode.id
-          ? '← Back to Animation'
-          : '← Back to ' + (returnNode.shortLabel || 'Animation');
+          ? ' to Animation'
+          : ' to ' + (returnNode.shortLabel || 'Animation');
+      if (el.btnAskBack) {
+        el.btnAskBack.innerHTML =
+          '← Back<span class="pill-text-long">' + escHtml(backSuffix) + '</span>';
+      }
       body.scrollTop = 0;
     }
 
@@ -18862,8 +20182,8 @@ svg *:focus {
       if (!tel) return;
       const progress = Number.isFinite(tel.progress) ? tel.progress : 0;
       const pct = clamp(progress * 100, 0, 100);
-      if (el.orbFill) el.orbFill.style.width = pct.toFixed(1) + '%';
       if (el.orbTrack) {
+        el.orbTrack.style.setProperty('--scrubber-pct', pct.toFixed(1) + '%');
         if (el.orbTrack.tagName === 'INPUT') {
           el.orbTrack.value = String(Math.round(pct * 2) / 2);
         }
@@ -18890,6 +20210,7 @@ svg *:focus {
       if (el.orbTrack.tagName === 'INPUT') {
         el.orbTrack.addEventListener('input', () => {
           const frac = clamp(Number(el.orbTrack.value) / 100, 0, 1);
+          el.orbTrack.style.setProperty('--scrubber-pct', (frac * 100).toFixed(1) + '%');
           forceRevealPinsOnManualControl();
           mirrorCanvas.setProgress(frac);
         });
@@ -18900,6 +20221,7 @@ svg *:focus {
         const rect = el.orbTrack.getBoundingClientRect();
         if (rect.width <= 0) return;
         const frac = clamp((clientX - rect.left) / rect.width, 0, 1);
+        el.orbTrack.style.setProperty('--scrubber-pct', (frac * 100).toFixed(1) + '%');
         forceRevealPinsOnManualControl();
         mirrorCanvas.setProgress(frac);
       }
@@ -19227,6 +20549,9 @@ svg *:focus {
       if (wasMap) {
         mirrorCanvas.setDimmed(false);
       }
+      if (wasOverlay === 'lab') {
+        mirrorCanvas.setSafeZone(computeSafeZone());
+      }
       syncPinDimming();
 
       if (wasOverlay && !cfg.skipRestoreFocus && state.lastFocusedEl) {
@@ -19299,6 +20624,8 @@ svg *:focus {
         el.btnLab.setAttribute('aria-expanded', 'true');
         el.popoverScrim.classList.add('is-open');
         el.popoverScrim.setAttribute('aria-hidden', 'false');
+        mirrorCanvas.setSafeZone(computeSafeZone());
+        requestAnimationFrame(() => mirrorCanvas.setSafeZone(computeSafeZone()));
         focusTarget = el.btnCloseLab;
       } else if (name === 'clue' && el.clueBubble) {
         setInert(el.clueBubble, false);
